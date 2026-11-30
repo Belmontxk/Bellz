@@ -4,6 +4,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
   /* base escura (o logo não vai em fundo claro) */
   --bg: #0e1013;
   --bg-2: #15171b;
@@ -125,7 +126,7 @@ p { margin: 0; }
    HEADER
    ========================================================================== */
 .topo {
-  position: sticky; top: 0; z-index: 50;
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
   height: var(--topo-h);
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
@@ -504,11 +505,11 @@ p { margin: 0; }
 /* ==========================================================================
    ANIMAÇÕES DE ENTRADA
    ========================================================================== */
-.revelar { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.revelar.is-visivel { opacity: 1; transform: none; }
+/* o conteúdo fica visível em repouso; a animação só roda quando entra na tela */
+.revelar.is-visivel { animation: subir .7s ease both; }
+@keyframes subir { from { opacity: 0; transform: translateY(24px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .revelar { opacity: 1; transform: none; }
 }
