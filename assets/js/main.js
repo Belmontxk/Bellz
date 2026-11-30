@@ -318,4 +318,238 @@
   /* init */
   renderFiltros();
   renderGrade();
+
+  /* =================================================================
+   * GRAFITE — animações e detalhes
+   * =============================================================== */
+  const animar = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const temMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const CORES_SPRAY = ["#e25525", "#e53087", "#fbb040", "#c4ce3f", "#1a8ac4", "#ff8c00", "#d9187a"];
+
+  // gerador pseudoaleatório estável (mesmo desenho a cada carregamento)
+  const semente = (s) => () => ((s = Math.imul(48271, s) % 2147483647) & 0x7fffffff) / 2147483647;
+
+  /* ---------- gotas escorrendo ---------- */
+  $$("[data-drips]").forEach((el, k) => {
+    const n = +el.dataset.drips;
+    const base = parseFloat(el.dataset.dripsDelay || "0.6");
+    const max = parseFloat(el.dataset.dripsMax || "60");
+    const rnd = semente(1234 + k * 97);
+    for (let i = 0; i < n; i++) {
+      const g = document.createElement("span");
+      g.className = "gota";
+      g.setAttribute("aria-hidden", "true");
+      g.style.setProperty("--x", `${8 + rnd() * 84}%`);
+      g.style.setProperty("--w", `${4 + rnd() * 5}px`);
+      g.style.setProperty("--h", `${10 + rnd() * (max - 10)}px`);
+      g.style.setProperty("--atraso", `${base + rnd() * 0.9}s`);
+      g.style.setProperty("--dur", `${1.6 + rnd() * 1.6}s`);
+      el.appendChild(g);
+    }
+    // gotas fora do hero só escorrem quando aparecem na tela
+    if (!el.closest(".hero")) el.classList.add("gotas-pausadas");
+  });
+
+  /* ---------- manchas de spray atrás dos títulos ---------- */
+  $$("[data-splat]").forEach((el, k) => {
+    const cor = el.dataset.splat;
+    const rnd = semente(777 + k * 31);
+    let formas = `<circle cx="50" cy="50" r="27"/>`;
+    for (let i = 0; i < 9; i++) {
+      const a = rnd() * Math.PI * 2, d = 30 + rnd() * 20, r = 1.5 + rnd() * 5;
+      formas += `<circle cx="${(50 + Math.cos(a) * d).toFixed(1)}" cy="${(50 + Math.sin(a) * d).toFixed(1)}" r="${r.toFixed(1)}"/>`;
+    }
+    for (let i = 0; i < 5; i++) {
+      // pontas só para os lados e para baixo, para não cobrir o texto de cima
+      const a = (-30 + rnd() * 240).toFixed(0), comp = 5 + rnd() * 9;
+      formas += `<ellipse cx="${(50 + 26 + comp / 2).toFixed(1)}" cy="50" rx="${comp.toFixed(1)}" ry="${(2 + rnd() * 3).toFixed(1)}" transform="rotate(${a} 50 50)"/>`;
+    }
+    formas += `<rect x="${(44 + rnd() * 10).toFixed(1)}" y="60" width="4" height="${(18 + rnd() * 16).toFixed(1)}" rx="2"/>`;
+    el.insertAdjacentHTML("afterbegin",
+      `<svg class="splat" viewBox="0 0 100 100" aria-hidden="true" fill="${cor}">${formas}</svg>`);
+  });
+
+  /* ---------- gotas e rabiscos fora do hero esperam entrar na tela ---------- */
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.remove("gotas-pausadas");
+      en.target.classList.add("is-visivel");
+      obs.unobserve(en.target);
+    }), { rootMargin: "0px 0px -10% 0px" });
+    $$(".gotas-pausadas").forEach((el) => obs.observe(el));
+    $$(".doodle:not(.doodle--auto)").forEach((el) => {
+      if (!el.closest(".revelar")) obs.observe(el);
+    });
+  }
+
+  /* ---------- cores das manchas dos cards ---------- */
+  const pintarSplatsDosCards = () =>
+    $$(".card", grade).forEach((c, i) => c.style.setProperty("--splat", CORES_SPRAY[i % CORES_SPRAY.length]));
+  pintarSplatsDosCards();
+  new MutationObserver(pintarSplatsDosCards).observe(grade, { childList: true });
+
+  /* ---------- boné: quica e a sombra pega a cor ---------- */
+  const palcoBone = $(".bones__palco");
+  boneSw.addEventListener("click", (e) => {
+    const s = e.target.closest(".swatch");
+    if (!s) return;
+    const b = BONES.find((x) => x.id === s.dataset.id);
+    const escuro = ["preto", "cinza", "bordo"].includes(b.id);
+    palcoBone.style.setProperty("--cap-sombra", escuro ? "var(--marca)" : b.hex);
+    if (!animar) return;
+    palcoBone.classList.remove("is-pulando");
+    void palcoBone.offsetWidth;
+    palcoBone.classList.add("is-pulando");
+  });
+
+  if (!animar) return; // daqui pra baixo, só movimento
+
+  /* ---------- parede de spray no hero ---------- */
+  const hero = $(".hero");
+  const canvas = $("#spray");
+  const ctx = canvas.getContext("2d");
+  let dpr = 1, rodando = false, ultimoToque = 0, corI = 0, passos = 0;
+
+  function ajustarCanvas() {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  ajustarCanvas();
+  window.addEventListener("resize", ajustarCanvas);
+
+  function borrifar(x, y, cor, raio = 26, densidade = 70) {
+    ctx.fillStyle = cor;
+    for (let i = 0; i < densidade; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const d = raio * Math.pow(Math.random(), 0.65);
+      const s = Math.random() < 0.08 ? 3 : 1.6;
+      ctx.globalAlpha = 0.4 + Math.random() * 0.5;
+      ctx.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d, s, s);
+    }
+    ctx.globalAlpha = 1;
+    ultimoToque = performance.now();
+    if (!rodando) { rodando = true; requestAnimationFrame(desbotar); }
+  }
+
+  // a tinta some devagar, como se a parede secasse
+  function desbotar(t) {
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0,0,0,.012)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+    if (t - ultimoToque < 9000) requestAnimationFrame(desbotar);
+    else { ctx.clearRect(0, 0, canvas.width, canvas.height); rodando = false; }
+  }
+
+  const ponto = (e) => {
+    const r = canvas.getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  };
+  let anterior = null;
+  hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const [x, y] = ponto(e);
+    if (++passos % 45 === 0) corI = (corI + 1) % CORES_SPRAY.length;
+    const cor = CORES_SPRAY[corI];
+    // preenche o caminho entre dois pontos para o traço não falhar
+    if (anterior) {
+      const dist = Math.hypot(x - anterior[0], y - anterior[1]);
+      const n = Math.min(8, Math.ceil(dist / 12));
+      for (let i = 1; i <= n; i++) {
+        borrifar(anterior[0] + (x - anterior[0]) * (i / n), anterior[1] + (y - anterior[1]) * (i / n), cor, 24, 36);
+      }
+    } else borrifar(x, y, cor);
+    anterior = [x, y];
+  });
+  hero.addEventListener("pointerleave", () => (anterior = null));
+  // no toque, cada toque solta um jato
+  hero.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || e.target.closest("a, button")) return;
+    const [x, y] = ponto(e);
+    corI = (corI + 1) % CORES_SPRAY.length;
+    for (let i = 0; i < 6; i++) borrifar(x, y, CORES_SPRAY[corI], 40, 90);
+  });
+
+  const dica = $("#spray-dica");
+  $("#spray-dica-texto").textContent = temMouse ? "Passa o mouse no fundo e grafita" : "Toca no fundo pra grafitar";
+  dica.hidden = false;
+
+  // tag automática ao abrir a página: um rabisco de spray atrás do título
+  (function tagDeAbertura() {
+    const tit = $(".hero__titulo").getBoundingClientRect();
+    const c = canvas.getBoundingClientRect();
+    const x0 = tit.left - c.left - 20, y0 = tit.top - c.top + tit.height * 0.55;
+    const larg = tit.width + 60;
+    let i = 0;
+    const passosTag = 70;
+    (function passo() {
+      for (let k = 0; k < 2; k++, i++) {
+        const p = i / passosTag;
+        const x = x0 + larg * p;
+        const y = y0 + Math.sin(p * Math.PI * 3) * tit.height * 0.22 - p * 30;
+        borrifar(x, y, p < 0.5 ? "#e53087" : "#fbb040", 34, 90);
+      }
+      if (i < passosTag) requestAnimationFrame(passo);
+    })();
+  })();
+
+  /* ---------- cards: inclinação 3D seguindo o mouse ---------- */
+  if (temMouse) {
+    grade.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--ry", `${(px - 0.5) * 12}deg`);
+      card.style.setProperty("--rx", `${(0.5 - py) * 10}deg`);
+      card.style.setProperty("--mx", `${px * 100}%`);
+      card.style.setProperty("--my", `${py * 100}%`);
+    });
+    grade.addEventListener("pointerout", (e) => {
+      const card = e.target.closest(".card");
+      if (card && !card.contains(e.relatedTarget)) {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      }
+    });
+  }
+
+  /* ---------- palavras gigantes andando com a rolagem ---------- */
+  const palavroes = $$(".palavrao");
+  let agendado = false;
+  function parallax() {
+    agendado = false;
+    const meio = window.innerHeight / 2;
+    palavroes.forEach((p) => {
+      const r = p.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+      p.style.setProperty("--px", `${((r.top + r.height / 2) - meio) * parseFloat(p.dataset.velocidade)}px`);
+    });
+  }
+  window.addEventListener("scroll", () => { if (!agendado) { agendado = true; requestAnimationFrame(parallax); } }, { passive: true });
+  parallax();
+
+  /* ---------- respingos de tinta ao clicar nos botões ---------- */
+  document.addEventListener("click", (e) => {
+    const alvo = e.target.closest(".btn--primario, .menu__cta, .card__botao, .swatch, .cores__logo");
+    if (!alvo) return;
+    const x = e.clientX || alvo.getBoundingClientRect().left + alvo.offsetWidth / 2;
+    const y = e.clientY || alvo.getBoundingClientRect().top + alvo.offsetHeight / 2;
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement("span");
+      s.className = "respingo";
+      const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 60;
+      s.style.cssText =
+        `--x:${x}px;--y:${y}px;--s:${4 + Math.random() * 9}px;` +
+        `--c:${CORES_SPRAY[(Math.random() * CORES_SPRAY.length) | 0]};` +
+        `--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d + 20}px`;
+      document.body.appendChild(s);
+      s.addEventListener("animationend", () => s.remove());
+    }
+  });
 })();
