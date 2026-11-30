@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bellz — Street geek na veia</title>
+  <meta name="description" content="Bellz: streetwear com estampas de anime, games e cultura pop. Criado por geeks, feito pra quem é livre.">
+  <meta name="theme-color" content="#0e1013">
+  <meta property="og:title" content="Bellz — Street geek na veia">
+  <meta property="og:description" content="Streetwear com estampas de anime, games e cultura pop. Criado por geeks, feito pra quem é livre.">
+  <meta property="og:image" content="assets/img/marca/og-image.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/img/marca/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/marca/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="topo" id="topo">
+    <div class="topo__inner">
+      <a href="#inicio" class="topo__logo" aria-label="Bellz — início">
+        <span class="logo-mask" aria-hidden="true"></span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#colecao">Coleção</a>
+        <a href="#bones">Bonés</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#contato" class="menu__cta">Fale com a gente</a>
+      </nav>
+
+      <button class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false">
+        <span class="sr">Abrir menu</span>
+        <span class="menu-btn__bar"></span>
+        <span class="menu-btn__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__texto">
+        <p class="kicker">Drop 01 · Street geek</p>
+        <h1 class="hero__titulo">
+          <span>É street</span>
+          <span>geek na</span>
+          <span class="hero__destaque">veia.</span>
+        </h1>
+        <p class="hero__sub">
+          A Bellz nasceu onde o geek encontra o urbano. Mais do que roupa, é atitude:
+          feita por cinco mentes inquietas e apaixonadas por animes, games e cultura pop.
+        </p>
+        <div class="hero__acoes">
+          <a href="#colecao" class="btn btn--primario">Ver a coleção</a>
+          <a href="#manifesto" class="btn btn--fantasma">Nosso manifesto</a>
+        </div>
+      </div>
+
+      <div class="hero__foto">
+        <figure class="polaroid polaroid--hero">
+          <img src="assets/img/fotos/grupo2.webp" alt="Quatro pessoas vestindo camisetas Bellz preta, branca, rosa e roxa em frente a um muro grafitado" width="1080" height="1350" fetchpriority="high">
+        </figure>
+        <span class="adesivo adesivo--a">feito pra quem é livre</span>
+        <span class="adesivo adesivo--b">★ 5 mentes inquietas</span>
+      </div>
+    </section>
+
+    <!-- faixa marquee -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__trilho">
+        <span>Animes</span><span>Games</span><span>Cultura pop</span><span>Street</span><span>Arte usável</span><span>Representatividade</span>
+        <span>Animes</span><span>Games</span><span>Cultura pop</span><span>Street</span><span>Arte usável</span><span>Representatividade</span>
+      </div>
+    </div>
+
+    <!-- ============ COLEÇÃO ============ -->
+    <section class="secao" id="colecao" aria-labelledby="colecao-titulo">
+      <header class="secao__cabeca">
+        <p class="kicker">Estampas finais</p>
+        <h2 id="colecao-titulo" class="secao__titulo">A coleção</h2>
+        <p class="secao__desc">Arte usável com personalidade. Escolha o universo, toque na estampa e teste nas cores de camiseta.</p>
+      </header>
+
+      <div class="filtros" role="toolbar" aria-label="Filtrar por universo" id="filtros"></div>
+
+      <ul class="grade" id="grade" aria-live="polite"></ul>
+    </section>
+
+    <!-- ============ BONÉS ============ -->
+    <section class="secao bones" id="bones" aria-labelledby="bones-titulo">
+      <div class="bones__vitrine">
+        <div class="bones__palco">
+          <img id="bone-img" src="assets/img/bones/preto.webp" alt="Boné Bellz na cor Preto" width="304" height="304">
+        </div>
+      </div>
+      <div class="bones__info">
+        <p class="kicker">Aba reta · logo bordado</p>
+        <h2 id="bones-titulo" class="secao__titulo">Bonés<br>em 15 cores</h2>
+        <p class="secao__desc">O logo Bellz bordado na frente e uma cor pra cada vibe. Escolha a sua:</p>
+        <p class="bones__cor" aria-live="polite">Cor: <strong id="bone-nome">Preto</strong></p>
+        <div class="swatches" id="bone-swatches" role="radiogroup" aria-label="Cor do boné"></div>
+      </div>
+    </section>
+
+    <!-- ============ LOOKBOOK ============ -->
+    <section class="secao" id="lookbook" aria-labelledby="lookbook-titulo">
+      <header class="secao__cabeca">
+        <p class="kicker">Ensaio Bellz</p>
+        <h2 id="lookbook-titulo" class="secao__titulo">Lookbook</h2>
+        <p class="secao__desc">Muro grafitado, fim de tarde e quem veste o que ama.</p>
+      </header>
+
+      <div class="mosaico">
+        <figure class="mosaico__item mosaico__item--alto">
+          <img src="assets/img/fotos/grupo.webp" alt="Grupo Bellz posando em frente a um mural grafitado" loading="lazy" width="1080" height="1350">
+        </figure>
+        <figure class="mosaico__item">
+          <img src="assets/img/fotos/ana-costas.webp" alt="Costas de uma camiseta preta com estampa da Mikasa Ackerman ao pôr do sol" loading="lazy" width="1080" height="1350">
+          <figcaption>Mikasa · costas</figcaption>
+        </figure>
+        <figure class="mosaico__item">
+          <img src="assets/img/fotos/nay-costas.webp" alt="Duas pessoas de costas com camisetas roxas estampadas com Dandadan" loading="lazy" width="1080" height="1350">
+          <figcaption>Dandadan · roxo</figcaption>
+        </figure>
+        <figure class="mosaico__item mosaico__item--largo">
+          <img src="assets/img/fotos/bomfim.webp" alt="Pessoa de boné Bellz preto dando um chute alto numa quadra à noite" loading="lazy" width="1400" height="788">
+        </figure>
+        <figure class="mosaico__item">
+          <img src="assets/img/fotos/ana.webp" alt="Pessoa de camiseta preta Bellz olhando por cima do ombro em frente a um mural" loading="lazy" width="1080" height="1350">
+        </figure>
+        <figure class="mosaico__item">
+          <img src="assets/img/fotos/nay-e-lu.webp" alt="Duas pessoas com camisetas roxas Bellz, uma de frente e outra de costas, com skate" loading="lazy" width="1080" height="1350">
+        </figure>
+        <figure class="mosaico__item mosaico__item--largo">
+          <img src="assets/img/fotos/moletom.webp" alt="Pessoa de moletom preto com logo Bellz laranja segurando um skate" loading="lazy" width="1400" height="904">
+          <figcaption>Moletom · logo laranja</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="secao manifesto" id="manifesto" aria-labelledby="manifesto-titulo">
+      <div class="manifesto__intro">
+        <p class="kicker">Quem somos</p>
+        <h2 id="manifesto-titulo" class="secao__titulo">A gente nasceu pra quebrar o clichê.</h2>
+        <div class="manifesto__texto">
+          <p>Nas vielas criativas entre o geek e o urbano, nasceu a Bellz: uma marca feita de coragem, cor e identidade. Criada por cinco mentes inquietas, a Bellz não é só roupa, é atitude. Um grito estampado no peito e nas costas de quem ousa ser diferente.</p>
+          <p>Pegamos tudo aquilo que move o coração de quem ama animes, games e cultura otaku, misturamos com a alma das ruas e <strong class="pa">PÁ!</strong> Vira estampa.</p>
+        </div>
+      </div>
+
+      <div class="pilares">
+        <article class="pilar pilar--missao">
+          <h3>Missão</h3>
+          <p>Dar voz ao seu universo nerd, com autenticidade, estilo e muita representatividade, sempre longe dos estereótipos e perto daquilo que você ama de verdade.</p>
+        </article>
+        <article class="pilar pilar--visao">
+          <h3>Visão</h3>
+          <p>Ser mais do que uma marca: ser referência. Transformar o street geek em arte usável e sonhar com um futuro onde vestir o que ama seja um ato de liberdade, representatividade e orgulho.</p>
+        </article>
+      </div>
+
+      <h3 class="valores__titulo">Valores</h3>
+      <ol class="valores">
+        <li class="valor" style="--c: var(--laranja)">
+          <span class="valor__num">01</span>
+          <h4>Criatividade</h4>
+          <p>Estampas únicas, pensadas para fugir do óbvio e representar o que realmente move nossa comunidade.</p>
+        </li>
+        <li class="valor" style="--c: var(--rosa)">
+          <span class="valor__num">02</span>
+          <h4>Representatividade</h4>
+          <p>Criamos pensando em todos. Seja você quem for, sempre haverá algo na Bellz que fale com você.</p>
+        </li>
+        <li class="valor" style="--c: var(--dourado)">
+          <span class="valor__num">03</span>
+          <h4>Paixão genuína</h4>
+          <p>Somos parte da cultura nerd/otaku e levamos isso a sério, sem superficialidade.</p>
+        </li>
+        <li class="valor" style="--c: var(--azul)">
+          <span class="valor__num">04</span>
+          <h4>Liberdade de expressão</h4>
+          <p>Vestir o que ama é uma forma poderosa de mostrar quem você é.</p>
+        </li>
+        <li class="valor" style="--c: var(--lima)">
+          <span class="valor__num">05</span>
+          <h4>Comunidade</h4>
+          <p>Mais do que vender, queremos ouvir, aprender e crescer junto com quem veste Bellz.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PALETA / LOGO EM CORES ============ -->
+    <section class="cores" aria-labelledby="cores-titulo">
+      <h2 id="cores-titulo" class="sr">Bellz em todas as cores</h2>
+      <p class="cores__frase">Uma marca, <span id="cores-contador">16</span> cores. Toque pra trocar.</p>
+      <button class="cores__logo" id="cores-logo" type="button" aria-label="Trocar a cor do logo">
+        <span class="logo-mask" aria-hidden="true"></span>
+      </button>
+      <div class="cores__chips" id="cores-chips" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="secao contato" id="contato" aria-labelledby="contato-titulo">
+      <p class="kicker">Bora trocar ideia</p>
+      <h2 id="contato-titulo" class="contato__titulo">Vista o que você ama.</h2>
+      <p class="secao__desc">Encomendas, parcerias e collabs: chama a gente.</p>
+      <div class="contato__links">
+        <!-- TODO: trocar os links abaixo pelos perfis oficiais -->
+        <a class="btn btn--primario" href="#" data-placeholder="instagram">Instagram</a>
+        <a class="btn btn--fantasma" href="#" data-placeholder="whatsapp">WhatsApp</a>
+        <a class="btn btn--fantasma" href="#" data-placeholder="email">E-mail</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="rodape">
+    <div class="rodape__inner">
+      <span class="logo-mask rodape__logo" aria-hidden="true"></span>
+      <p class="rodape__slogan">Criado por geeks, feito pra quem é livre.</p>
+      <nav class="rodape__nav" aria-label="Rodapé">
+        <a href="#colecao">Coleção</a>
+        <a href="#bones">Bonés</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#manifesto">Manifesto</a>
+      </nav>
+      <p class="rodape__copy">© <span id="ano">2026</span> Bellz. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL DA ESTAMPA ============ -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-nome">
+    <button class="modal__fechar" id="modal-fechar" type="button" aria-label="Fechar">×</button>
+    <div class="modal__corpo">
+      <div class="modal__preview">
+        <div class="tee tee--grande" id="modal-tee"></div>
+      </div>
+      <div class="modal__info">
+        <p class="kicker" id="modal-universo"></p>
+        <h3 class="modal__nome" id="modal-nome"></h3>
+        <p class="modal__desc">Estampa nas costas e logo Bellz no peito. Teste a arte nas cores de camiseta abaixo.</p>
+
+        <p class="modal__rotulo">Cor da camiseta: <strong id="modal-cor-nome"></strong></p>
+        <div class="swatches swatches--tee" id="modal-cores" role="radiogroup" aria-label="Cor da camiseta"></div>
+
+        <p class="modal__rotulo">Tamanho</p>
+        <div class="tamanhos" role="radiogroup" aria-label="Tamanho">
+          <button type="button" role="radio" aria-checked="false">P</button>
+          <button type="button" role="radio" aria-checked="true">M</button>
+          <button type="button" role="radio" aria-checked="false">G</button>
+          <button type="button" role="radio" aria-checked="false">GG</button>
+          <button type="button" role="radio" aria-checked="false">XG</button>
+        </div>
+
+        <a class="btn btn--primario btn--bloco" href="#contato" id="modal-cta">Quero essa</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/catalogo.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
