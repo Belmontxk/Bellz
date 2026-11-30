@@ -334,18 +334,36 @@
     const n = +el.dataset.drips;
     const base = parseFloat(el.dataset.dripsDelay || "0.6");
     const max = parseFloat(el.dataset.dripsMax || "60");
+    const queda = parseFloat(el.dataset.dripsQueda || "110");
+    const comPoca = el.dataset.dripsPoca !== "0";
     const rnd = semente(1234 + k * 97);
+
+    // tudo dentro de um único container com o filtro de tinta, para se fundir
+    const box = document.createElement("span");
+    box.className = "gotas";
+    box.setAttribute("aria-hidden", "true");
+    box.style.setProperty("--alt", `${max + queda + 40}px`);
+    if (comPoca) box.insertAdjacentHTML("beforeend", '<span class="gotas__poca"></span>');
+
+    // posições espalhadas sem amontoar: uma por faixa horizontal
+    const faixaX = 76 / n;
     for (let i = 0; i < n; i++) {
-      const g = document.createElement("span");
-      g.className = "gota";
-      g.setAttribute("aria-hidden", "true");
-      g.style.setProperty("--x", `${8 + rnd() * 84}%`);
-      g.style.setProperty("--w", `${4 + rnd() * 5}px`);
-      g.style.setProperty("--h", `${10 + rnd() * (max - 10)}px`);
-      g.style.setProperty("--atraso", `${base + rnd() * 0.9}s`);
-      g.style.setProperty("--dur", `${1.6 + rnd() * 1.6}s`);
-      el.appendChild(g);
+      // fica no miolo da sua faixa, para gotas vizinhas não se fundirem
+      const x = 12 + faixaX * (i + 0.25 + rnd() * 0.5);
+      const w = 6 + rnd() * 7;
+      const h = 14 + rnd() * (max - 14);
+      const atraso = base + rnd() * 1.1;
+      const dur = 2.2 + rnd() * 2.2;
+      const vars = `--x:${x.toFixed(1)}%;--w:${w.toFixed(1)}px;--h:${h.toFixed(0)}px;--atraso:${atraso.toFixed(2)}s;--dur:${dur.toFixed(2)}s`;
+      box.insertAdjacentHTML("beforeend", `<span class="gota" style="${vars}"></span>`);
+      // algumas gotas ficam pingando sem parar
+      if (rnd() < 0.45) {
+        const ciclo = 2.8 + rnd() * 3;
+        box.insertAdjacentHTML("beforeend",
+          `<span class="pingo" style="${vars};--ciclo:${ciclo.toFixed(2)}s;--queda:${(queda * (0.6 + rnd() * 0.4)).toFixed(0)}px"></span>`);
+      }
     }
+    el.appendChild(box);
     // gotas fora do hero só escorrem quando aparecem na tela
     if (!el.closest(".hero")) el.classList.add("gotas-pausadas");
   });

@@ -27,6 +27,11 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
       <feDisplacementMap in="SourceGraphic" scale="22"/>
     </filter>
+    <!-- tinta líquida: desfoca e corta o alfa, fundindo gotas, poça e pingos -->
+    <filter id="tinta" x="-20%" y="-10%" width="140%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="desfoque"/>
+      <feColorMatrix in="desfoque" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/>
+    </filter>
   </svg>
 
   <!-- ============ HEADER ============ -->
@@ -67,7 +72,7 @@
         <h1 class="hero__titulo">
           <span class="spray-in" style="--i:0">É street<svg class="doodle doodle--coroa doodle--auto" style="--d:1.3s" viewBox="0 0 100 64" aria-hidden="true"><path pathLength="1" d="M8 54 L16 14 L36 38 L50 6 L64 38 L84 14 L92 54 Z"/><circle pathLength="1" cx="16" cy="10" r="4"/><circle pathLength="1" cx="50" cy="2" r="4"/><circle pathLength="1" cx="84" cy="10" r="4"/></svg></span>
           <span class="spray-in" style="--i:1">geek na</span>
-          <span class="hero__destaque spray-in" style="--i:2" data-drips="6" data-drips-delay="1.2" data-drips-max="30">veia.</span>
+          <span class="hero__destaque pincel spray-in" style="--i:2" data-drips="5" data-drips-delay="1.4" data-drips-max="44" data-drips-poca="0" data-drips-queda="46">veia.</span>
         </h1>
         <p class="hero__sub">
           A Bellz nasceu onde o geek encontra o urbano. Mais do que roupa, é atitude:
@@ -103,7 +108,7 @@
           </div>
         </div>
       </div>
-      <div class="faixa faixa--a" data-drips="9" data-drips-delay="0.4">
+      <div class="faixa faixa--a" data-drips="9" data-drips-delay="0.4" data-drips-poca="0" data-drips-max="54">
         <div class="faixa__janela">
           <div class="faixa__trilho">
             <span>Animes</span><span>Games</span><span>Cultura pop</span><span>Street</span><span>Arte usável</span><span>Representatividade</span>
@@ -259,7 +264,7 @@
     <section class="secao contato" id="contato" aria-labelledby="contato-titulo">
       <p class="kicker">Bora trocar ideia</p>
       <h2 id="contato-titulo" class="contato__titulo">
-        Vista o que você <span class="contato__ama" data-drips="5" data-drips-max="46">ama.<svg class="doodle doodle--coroa doodle--contato" viewBox="0 0 100 64" aria-hidden="true"><path pathLength="1" d="M8 54 L16 14 L36 38 L50 6 L64 38 L84 14 L92 54 Z"/><circle pathLength="1" cx="16" cy="10" r="4"/><circle pathLength="1" cx="50" cy="2" r="4"/><circle pathLength="1" cx="84" cy="10" r="4"/></svg></span>
+        Vista o que você <span class="contato__ama pincel" data-drips="5" data-drips-max="56" data-drips-delay="0.9" data-drips-poca="0">ama.<svg class="doodle doodle--coroa doodle--contato" viewBox="0 0 100 64" aria-hidden="true"><path pathLength="1" d="M8 54 L16 14 L36 38 L50 6 L64 38 L84 14 L92 54 Z"/><circle pathLength="1" cx="16" cy="10" r="4"/><circle pathLength="1" cx="50" cy="2" r="4"/><circle pathLength="1" cx="84" cy="10" r="4"/></svg></span>
       </h2>
       <p class="secao__desc">Encomendas, parcerias e collabs: chama a gente.</p>
       <div class="contato__links">
