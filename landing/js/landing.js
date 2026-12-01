@@ -7,10 +7,11 @@
   const CORES = window.CORES_CAMISETA;
   const CATALOGO = window.CATALOGO;
   const BONES = window.BONES;
+  const RAIZ = "../"; // caminho de landing/ até a raiz do site
 
-  /* Camiseta em SVG: o desenho fica em assets/js/tee.js (compartilhado com a loja) */
+  /* Camiseta em SVG: o desenho fica em compartilhado/js/tee.js (usado também pela loja) */
   const criarTee = (item, corId, { grande = false } = {}) =>
-    window.BellzTee.criar({ estampa: item.id, cor: CORES[corId].hex, grande });
+    window.BellzTee.criar({ estampa: item.id, cor: CORES[corId].hex, grande, base: RAIZ });
   const pintarTee = (teeEl, corId) => window.BellzTee.pintar(teeEl, CORES[corId].hex);
 
   /* ---------------------------------------------------------------
@@ -109,7 +110,7 @@
     $("#modal-universo").textContent = item.universo;
     $("#modal-nome").textContent = item.nome;
     $("#modal-cor-nome").textContent = CORES[item.cor].nome;
-    $("#modal-cta").href = `loja/produto.html#${item.id}`;
+    $("#modal-cta").href = `../loja/produto.html#${item.id}`;
 
     modalTeeSlot.innerHTML = "";
     const tee = criarTee(item, item.cor, { grande: true });
@@ -162,14 +163,14 @@
     boneSw.appendChild(s);
     // pré-carrega para a troca ficar instantânea
     const pre = new Image();
-    pre.src = `assets/img/bones/${b.id}.webp`;
+    pre.src = `../compartilhado/img/bones/${b.id}.webp`;
   });
 
   radioGroup(boneSw, (r) => {
     const b = BONES.find((x) => x.id === r.dataset.id);
     boneImg.classList.add("is-trocando");
     setTimeout(() => {
-      boneImg.src = `assets/img/bones/${b.id}.webp`;
+      boneImg.src = `../compartilhado/img/bones/${b.id}.webp`;
       boneImg.alt = `Boné Bellz na cor ${b.nome}`;
       boneNome.textContent = b.nome;
       boneImg.classList.remove("is-trocando");

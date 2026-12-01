@@ -10,7 +10,7 @@
 (() => {
   "use strict";
 
-  const BASE = "../"; // as páginas da loja ficam em /loja, os assets na raiz
+  const BASE = "../"; // as páginas ficam em loja/; daqui até a raiz do site
   const L = window.BELLZ_LOJA;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -119,7 +119,7 @@
     }
     const img = document.createElement("img");
     img.className = "foto-produto" + (produto.tipo === "bone" ? " foto-produto--bone" : "");
-    img.src = produto.tipo === "bone" ? `${BASE}assets/img/bones/${corId || produto.corPadrao}.webp` : BASE + produto.foto;
+    img.src = produto.tipo === "bone" ? `${BASE}compartilhado/img/bones/${corId || produto.corPadrao}.webp` : BASE + produto.foto;
     img.alt = "";
     if (lazy) img.loading = "lazy";
     img.decoding = "async";
@@ -167,7 +167,7 @@
             <a href="index.html#bones" data-nav="bones">Bonés</a>
             <a href="index.html#moletons" data-nav="moletons">Moletons</a>
             <a href="ajuda.html" data-nav="ajuda">Ajuda</a>
-            <a href="${BASE}index.html" class="menu__drop">Drop 01 ↗</a>
+            <a href="${BASE}landing/index.html" class="menu__drop">Drop 01 ↗</a>
           </nav>
           <div class="acoes">
             <a class="acao" href="index.html#busca" aria-label="Buscar">${icone("busca")}</a>
@@ -213,8 +213,8 @@
           </nav>
           <nav class="rodape__col" aria-label="Bellz">
             <h2>Bellz</h2>
-            <a href="${BASE}index.html#manifesto">Manifesto</a>
-            <a href="${BASE}index.html#lookbook">Lookbook</a>
+            <a href="${BASE}landing/index.html#manifesto">Manifesto</a>
+            <a href="${BASE}landing/index.html#lookbook">Lookbook</a>
             <a href="conta.html">Minha conta</a>
           </nav>
           <form class="rodape__news" id="news" novalidate>

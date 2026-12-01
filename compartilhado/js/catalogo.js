@@ -3,7 +3,7 @@
  * ------------------------------------------------------------------
  * Para adicionar uma estampa:
  *   1. Exporte o PNG transparente da pasta "Estampas Finais" e converta
- *      para WebP (altura ~1100px) em assets/img/estampas/<id>.webp
+ *      para WebP (altura ~1100px) em compartilhado/img/estampas/<id>.webp
  *   2. Adicione um objeto abaixo com o mesmo id.
  *
  * `cor` é a cor de camiseta que aparece primeiro no card

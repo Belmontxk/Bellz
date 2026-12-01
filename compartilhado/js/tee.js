@@ -2,11 +2,11 @@
  * Bellz — mockup de camiseta em SVG (compartilhado entre a landing page e a loja)
  * ------------------------------------------------------------------
  * BellzTee.criar({
- *   estampa: "goku",        // id da estampa em assets/img/estampas/ (ou null)
+ *   estampa: "goku",        // id da estampa em compartilhado/img/estampas/ (ou null)
  *   arte: "estampa",        // "estampa" | "logo" (logo Bellz grande nas costas)
  *   cor: "#141416",         // cor da camiseta
  *   lado: "costas",         // "costas" | "frente" (frente mostra o logo pequeno no peito)
- *   base: "",               // prefixo do caminho até a raiz do site ("" ou "../")
+ *   base: "../",            // caminho da página até a raiz do site ("../" em landing/ e loja/)
  *   corLogo: "#e25525",     // cor do logo (frente e arte "logo")
  *   grande: false,
  *   lazy: true,
@@ -31,7 +31,7 @@
   function criar(o = {}) {
     const {
       estampa = null, arte = "estampa", cor = "#141416", lado = "costas",
-      base = "", corLogo = "#e25525", grande = false, lazy = true,
+      base = "../", corLogo = "#e25525", grande = false, lazy = true,
     } = o;
     const id = `bt${++seq}`;
     const frente = lado === "frente";
@@ -46,7 +46,7 @@
     } else if (arte === "logo") {
       por_cima = `<span class="tee__logo-costas logo-mask" aria-hidden="true"></span>`;
     } else if (estampa) {
-      por_cima = `<img class="tee__arte" src="${base}assets/img/estampas/${estampa}.webp" alt=""${lazy ? ' loading="lazy"' : ""} decoding="async">`;
+      por_cima = `<img class="tee__arte" src="${base}compartilhado/img/estampas/${estampa}.webp" alt=""${lazy ? ' loading="lazy"' : ""} decoding="async">`;
     }
 
     wrap.innerHTML = `

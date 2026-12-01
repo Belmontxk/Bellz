@@ -1,7 +1,7 @@
 /*
  * Bellz — catálogo da loja
  * ------------------------------------------------------------------
- * Monta os produtos a partir de assets/js/catalogo.js (estampas, cores e bonés),
+ * Monta os produtos a partir de compartilhado/js/catalogo.js (estampas, cores e bonés),
  * que precisa ser carregado antes deste arquivo.
  *
  * ⚠ PROVISÓRIO: preços, tamanhos, frete e textos de tecido/cuidados foram
@@ -92,7 +92,7 @@
       categoria: "moletons",
       universo: "Bellz",
       tipo: "foto",
-      foto: "assets/img/fotos/moletom.webp",
+      foto: "compartilhado/img/fotos/moletom.webp",
       preco: PRECO.moletom,
       precoDe: null,
       cores: ["preto"],

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bellz — Street geek na veia</title>
+  <meta name="description" content="Bellz: streetwear com estampas de anime, games e cultura pop. Criado por geeks, feito pra quem é livre.">
+  <meta name="theme-color" content="#0e1013">
+  <meta property="og:title" content="Bellz — Street geek na veia">
+  <meta property="og:description" content="Streetwear com estampas de anime, games e cultura pop. Criado por geeks, feito pra quem é livre.">
+  <meta property="og:image" content="../compartilhado/img/marca/og-image.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="../compartilhado/img/marca/favicon.png">
+  <link rel="apple-touch-icon" href="../compartilhado/img/marca/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../compartilhado/css/base.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- borda irregular das manchas de tinta -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="rugoso">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="22"/>
+    </filter>
+    <!-- tinta líquida: desfoca e corta o alfa, fundindo gotas, poça e pingos -->
+    <filter id="tinta" x="-20%" y="-10%" width="140%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="desfoque"/>
+      <feColorMatrix in="desfoque" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/>
+    </filter>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="topo" id="topo">
+    <div class="topo__inner">
+      <a href="#inicio" class="topo__logo" aria-label="Bellz — início">
+        <span class="logo-mask" aria-hidden="true"></span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#filme">Filme</a>
+        <a href="#colecao">Coleção</a>
+        <a href="#bones">Bonés</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="../loja/index.html" class="menu__cta">Loja</a>
+      </nav>
+
+      <button class="menu-btn" id="menu-btn" aria-controls="menu" aria-expanded="false">
+        <span class="sr">Abrir menu</span>
+        <span class="menu-btn__bar"></span>
+        <span class="menu-btn__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <!-- parede: o visitante grafita com spray no fundo -->
+      <canvas class="spray" id="spray" aria-hidden="true"></canvas>
+
+      <div class="hero__texto">
+        <p class="kicker">
+          Drop 01 · Street geek
+          <svg class="doodle doodle--estrela doodle--auto" style="--d:1.6s" viewBox="0 0 60 60" aria-hidden="true"><path pathLength="1" d="M30 4 L30 18 M30 42 L30 56 M4 30 L18 30 M42 30 L56 30 M11 11 L21 21 M39 39 L49 49 M49 11 L39 21 M21 39 L11 49"/></svg>
+        </p>
+        <h1 class="hero__titulo">
+          <span class="spray-in" style="--i:0">É street<svg class="doodle doodle--coroa doodle--auto" style="--d:1.3s" viewBox="0 0 100 64" aria-hidden="true"><path pathLength="1" d="M8 54 L16 14 L36 38 L50 6 L64 38 L84 14 L92 54 Z"/><circle pathLength="1" cx="16" cy="10" r="4"/><circle pathLength="1" cx="50" cy="2" r="4"/><circle pathLength="1" cx="84" cy="10" r="4"/></svg></span>
+          <span class="spray-in" style="--i:1">geek na</span>
+          <span class="hero__destaque pincel spray-in" style="--i:2" data-drips="5" data-drips-delay="1.4" data-drips-max="44" data-drips-poca="0" data-drips-queda="46">veia.</span>
+        </h1>
+        <p class="hero__sub">
+          A Bellz nasceu onde o geek encontra o urbano. Mais do que roupa, é atitude:
+          feita por cinco mentes inquietas e apaixonadas por animes, games e cultura pop.
+        </p>
+        <div class="hero__acoes">
+          <a href="#colecao" class="btn btn--primario">Ver a coleção</a>
+          <a href="#manifesto" class="btn btn--fantasma">Nosso manifesto</a>
+        </div>
+        <p class="spray-dica" id="spray-dica" hidden>
+          <svg class="doodle doodle--seta-dica doodle--auto" style="--d:2.2s" viewBox="0 0 90 50" aria-hidden="true"><path pathLength="1" d="M6 8 C 20 40, 50 46, 80 30 M66 22 L81 30 L68 41"/></svg>
+          <span id="spray-dica-texto">Passa o mouse no fundo e grafita</span>
+        </p>
+      </div>
+
+      <div class="hero__foto">
+        <svg class="doodle doodle--raio doodle--auto" style="--d:1.9s" viewBox="0 0 60 80" aria-hidden="true"><path pathLength="1" d="M36 4 L12 42 L30 42 L20 76 L50 30 L32 30 L44 4 Z"/></svg>
+        <figure class="polaroid polaroid--hero">
+          <img src="../compartilhado/img/fotos/grupo2.webp" alt="Quatro pessoas vestindo camisetas Bellz preta, branca, rosa e roxa em frente a um muro grafitado" width="1080" height="1350" fetchpriority="high">
+        </figure>
+        <span class="adesivo adesivo--a">feito pra quem é livre</span>
+        <span class="adesivo adesivo--b">★ 5 mentes inquietas</span>
+      </div>
+    </section>
+
+    <!-- faixas cruzadas em X -->
+    <div class="faixas" aria-hidden="true">
+      <div class="faixa faixa--b">
+        <div class="faixa__janela">
+          <div class="faixa__trilho faixa__trilho--reverso">
+            <span>Bellz</span><span>Street geek na veia</span><span>Drop 01</span><span>Feito pra quem é livre</span>
+            <span>Bellz</span><span>Street geek na veia</span><span>Drop 01</span><span>Feito pra quem é livre</span>
+          </div>
+        </div>
+      </div>
+      <div class="faixa faixa--a" data-drips="9" data-drips-delay="0.4" data-drips-poca="0" data-drips-max="54">
+        <div class="faixa__janela">
+          <div class="faixa__trilho">
+            <span>Animes</span><span>Games</span><span>Cultura pop</span><span>Street</span><span>Arte usável</span><span>Representatividade</span>
+            <span>Animes</span><span>Games</span><span>Cultura pop</span><span>Street</span><span>Arte usável</span><span>Representatividade</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FILME ============ -->
+    <section class="secao filme" id="filme" aria-labelledby="filme-titulo">
+      <div class="filme__texto">
+        <p class="kicker">Drop 01 em movimento</p>
+        <h2 id="filme-titulo" class="secao__titulo" data-splat="#e53087">
+          Aperta<br>o play
+          <svg class="doodle doodle--raio doodle--titulo" style="--d:.4s" viewBox="0 0 60 80" aria-hidden="true"><path pathLength="1" d="M36 4 L12 42 L30 42 L20 76 L50 30 L32 30 L44 4 Z"/></svg>
+        </h2>
+        <p class="secao__desc">Patins, skate, concreto e pôr do sol. O Drop 01 rodando pela cidade do jeito que ele foi feito pra ser usado.</p>
+        <p class="filme__duracao" aria-hidden="true"><span>1:23</span> com som ligado é melhor</p>
+      </div>
+
+      <div class="filme__palco">
+        <svg class="doodle doodle--seta-filme" style="--d:.6s" viewBox="0 0 90 60" aria-hidden="true"><path pathLength="1" d="M8 6 C 50 4, 70 20, 62 52 M50 40 L62 53 L74 41"/></svg>
+        <div class="filme__celular">
+          <video id="filme-video" class="filme__video" src="video/bellz-drop01.mp4" poster="video/bellz-drop01-poster.jpg"
+                 playsinline muted loop preload="metadata" width="480" height="848"
+                 aria-label="Filme do Drop 01 da Bellz: pessoas andando de patins e skate com as camisetas da marca"></video>
+          <button class="filme__play" id="filme-play" type="button" aria-label="Assistir o filme com som">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="filme__barra" aria-hidden="true"><span id="filme-progresso"></span></div>
+          <button class="filme__som" id="filme-som" type="button" aria-pressed="false">
+            <span class="filme__som-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mudo" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span id="filme-som-texto">Ligar som</span>
+          </button>
+        </div>
+        <span class="adesivo adesivo--filme">▶ drop 01</span>
+      </div>
+    </section>
+
+    <!-- ============ COLEÇÃO ============ -->
+    <section class="secao" id="colecao" aria-labelledby="colecao-titulo">
+      <div class="palavrao" data-velocidade="0.35" aria-hidden="true">Street geek</div>
+      <header class="secao__cabeca">
+        <p class="kicker">Estampas finais</p>
+        <h2 id="colecao-titulo" class="secao__titulo" data-splat="#e25525">
+          A coleção
+          <svg class="doodle doodle--sublinha" viewBox="0 0 220 30" aria-hidden="true"><path pathLength="1" d="M5 20 C 40 6, 80 28, 120 13 S 190 6, 215 17"/></svg>
+        </h2>
+        <p class="nota-rabisco" aria-hidden="true">
+          escolhe a tua
+          <svg class="doodle doodle--seta" style="--d:.5s" viewBox="0 0 90 60" aria-hidden="true"><path pathLength="1" d="M8 6 C 50 4, 70 20, 62 52 M50 40 L62 53 L74 41"/></svg>
+        </p>
+        <p class="secao__desc">Arte usável com personalidade. Escolha o universo, toque na estampa e teste nas cores de camiseta.</p>
+      </header>
+
+      <div class="filtros" role="toolbar" aria-label="Filtrar por universo" id="filtros"></div>
+
+      <ul class="grade" id="grade" aria-live="polite"></ul>
+    </section>
+
+    <!-- ============ BONÉS ============ -->
+    <section class="secao bones" id="bones" aria-labelledby="bones-titulo">
+      <div class="bones__vitrine">
+        <div class="bones__palco">
+          <img id="bone-img" src="../compartilhado/img/bones/preto.webp" alt="Boné Bellz na cor Preto" width="304" height="304">
+        </div>
+      </div>
+      <div class="bones__info">
+        <p class="kicker">Aba reta · logo bordado</p>
+        <h2 id="bones-titulo" class="secao__titulo" data-splat="#d9187a">Bonés<br>em <span class="circulado">15<svg class="doodle doodle--circulo" viewBox="0 0 120 64" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M66 8 C 24 4, 4 26, 16 44 C 32 64, 102 60, 114 36 C 122 16, 88 2, 46 12"/></svg></span> cores</h2>
+        <p class="secao__desc">O logo Bellz bordado na frente e uma cor pra cada vibe. Escolha a sua:</p>
+        <p class="bones__cor" aria-live="polite">Cor: <strong id="bone-nome">Preto</strong></p>
+        <div class="swatches" id="bone-swatches" role="radiogroup" aria-label="Cor do boné"></div>
+      </div>
+    </section>
+
+    <!-- ============ LOOKBOOK ============ -->
+    <section class="secao" id="lookbook" aria-labelledby="lookbook-titulo">
+      <header class="secao__cabeca">
+        <p class="kicker">Ensaio Bellz</p>
+        <h2 id="lookbook-titulo" class="secao__titulo" data-splat="#19559f">
+          Lookbook
+          <svg class="doodle doodle--estrela doodle--titulo" viewBox="0 0 60 60" aria-hidden="true"><path pathLength="1" d="M30 4 L30 18 M30 42 L30 56 M4 30 L18 30 M42 30 L56 30 M11 11 L21 21 M39 39 L49 49 M49 11 L39 21 M21 39 L11 49"/></svg>
+        </h2>
+        <p class="secao__desc">Muro grafitado, fim de tarde e quem veste o que ama.</p>
+      </header>
+
+      <div class="mosaico">
+        <figure class="mosaico__item mosaico__item--alto">
+          <img src="../compartilhado/img/fotos/grupo.webp" alt="Grupo Bellz posando em frente a um mural grafitado" loading="lazy" width="1080" height="1350">
+        </figure>
+        <figure class="mosaico__item">
+          <img src="../compartilhado/img/fotos/ana-costas.webp" alt="Costas de uma camiseta preta com estampa da Mikasa Ackerman ao pôr do sol" loading="lazy" width="1080" height="1350">
+          <figcaption>Mikasa · costas</figcaption>
+        </figure>
+        <figure class="mosaico__item">
+          <img src="../compartilhado/img/fotos/nay-costas.webp" alt="Duas pessoas de costas com camisetas roxas estampadas com Dandadan" loading="lazy" width="1080" height="1350">
+          <figcaption>Dandadan · roxo</figcaption>
+        </figure>
+        <figure class="mosaico__item mosaico__item--largo">
+          <img src="../compartilhado/img/fotos/bomfim.webp" alt="Pessoa de boné Bellz preto dando um chute alto numa quadra à noite" loading="lazy" width="1400" height="788">
+        </figure>
+        <figure class="mosaico__item">
+          <img src="../compartilhado/img/fotos/ana.webp" alt="Pessoa de camiseta preta Bellz olhando por cima do ombro em frente a um mural" loading="lazy" width="1080" height="1350">
+        </figure>
+        <figure class="mosaico__item">
+          <img src="../compartilhado/img/fotos/nay-e-lu.webp" alt="Duas pessoas com camisetas roxas Bellz, uma de frente e outra de costas, com skate" loading="lazy" width="1080" height="1350">
+        </figure>
+        <figure class="mosaico__item mosaico__item--largo">
+          <img src="../compartilhado/img/fotos/moletom.webp" alt="Pessoa de moletom preto com logo Bellz laranja segurando um skate" loading="lazy" width="1400" height="904">
+          <figcaption>Moletom · logo laranja</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="secao manifesto" id="manifesto" aria-labelledby="manifesto-titulo">
+      <div class="palavrao palavrao--rosa" data-velocidade="-0.3" aria-hidden="true">Bellz Bellz</div>
+      <div class="manifesto__intro">
+        <p class="kicker">Quem somos</p>
+        <h2 id="manifesto-titulo" class="secao__titulo" data-splat="#fbb040">
+          A gente nasceu pra <span class="riscado">quebrar<svg class="doodle doodle--risco" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 30 C 50 18, 120 26, 196 8"/></svg></span> o clichê.
+          <svg class="doodle doodle--raio doodle--titulo" style="--d:.4s" viewBox="0 0 60 80" aria-hidden="true"><path pathLength="1" d="M36 4 L12 42 L30 42 L20 76 L50 30 L32 30 L44 4 Z"/></svg>
+        </h2>
+        <div class="manifesto__texto">
+          <p>Nas vielas criativas entre o geek e o urbano, nasceu a Bellz: uma marca feita de coragem, cor e identidade. Criada por cinco mentes inquietas, a Bellz não é só roupa, é atitude. Um grito estampado no peito e nas costas de quem ousa ser diferente.</p>
+          <p>Pegamos tudo aquilo que move o coração de quem ama animes, games e cultura otaku, misturamos com a alma das ruas e <strong class="pa">PÁ!</strong> Vira estampa.</p>
+        </div>
+      </div>
+
+      <div class="pilares">
+        <article class="pilar pilar--missao">
+          <h3>Missão</h3>
+          <p>Dar voz ao seu universo nerd, com autenticidade, estilo e muita representatividade, sempre longe dos estereótipos e perto daquilo que você ama de verdade.</p>
+        </article>
+        <article class="pilar pilar--visao">
+          <h3>Visão</h3>
+          <p>Ser mais do que uma marca: ser referência. Transformar o street geek em arte usável e sonhar com um futuro onde vestir o que ama seja um ato de liberdade, representatividade e orgulho.</p>
+        </article>
+      </div>
+
+      <h3 class="valores__titulo">Valores</h3>
+      <ol class="valores">
+        <li class="valor" style="--c: var(--laranja)">
+          <span class="valor__num">01</span>
+          <h4>Criatividade</h4>
+          <p>Estampas únicas, pensadas para fugir do óbvio e representar o que realmente move nossa comunidade.</p>
+        </li>
+        <li class="valor" style="--c: var(--rosa)">
+          <span class="valor__num">02</span>
+          <h4>Representatividade</h4>
+          <p>Criamos pensando em todos. Seja você quem for, sempre haverá algo na Bellz que fale com você.</p>
+        </li>
+        <li class="valor" style="--c: var(--dourado)">
+          <span class="valor__num">03</span>
+          <h4>Paixão genuína</h4>
+          <p>Somos parte da cultura nerd/otaku e levamos isso a sério, sem superficialidade.</p>
+        </li>
+        <li class="valor" style="--c: var(--azul)">
+          <span class="valor__num">04</span>
+          <h4>Liberdade de expressão</h4>
+          <p>Vestir o que ama é uma forma poderosa de mostrar quem você é.</p>
+        </li>
+        <li class="valor" style="--c: var(--lima)">
+          <span class="valor__num">05</span>
+          <h4>Comunidade</h4>
+          <p>Mais do que vender, queremos ouvir, aprender e crescer junto com quem veste Bellz.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PALETA / LOGO EM CORES ============ -->
+    <section class="cores" aria-labelledby="cores-titulo">
+      <h2 id="cores-titulo" class="sr">Bellz em todas as cores</h2>
+      <p class="cores__frase">Uma marca, <span id="cores-contador">16</span> cores. Toque pra trocar.</p>
+      <button class="cores__logo" id="cores-logo" type="button" aria-label="Trocar a cor do logo">
+        <span class="logo-mask" aria-hidden="true"></span>
+      </button>
+      <div class="cores__chips" id="cores-chips" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="secao contato" id="contato" aria-labelledby="contato-titulo">
+      <p class="kicker">Bora trocar ideia</p>
+      <h2 id="contato-titulo" class="contato__titulo">
+        Vista o que você <span class="contato__ama pincel" data-drips="5" data-drips-max="56" data-drips-delay="0.9" data-drips-poca="0">ama.<svg class="doodle doodle--coroa doodle--contato" viewBox="0 0 100 64" aria-hidden="true"><path pathLength="1" d="M8 54 L16 14 L36 38 L50 6 L64 38 L84 14 L92 54 Z"/><circle pathLength="1" cx="16" cy="10" r="4"/><circle pathLength="1" cx="50" cy="2" r="4"/><circle pathLength="1" cx="84" cy="10" r="4"/></svg></span>
+      </h2>
+      <p class="secao__desc">Encomendas, parcerias e collabs: chama a gente.</p>
+      <div class="contato__links">
+        <!-- TODO: trocar os links abaixo pelos perfis oficiais -->
+        <a class="btn btn--primario" href="#" data-placeholder="instagram">Instagram</a>
+        <a class="btn btn--fantasma" href="#" data-placeholder="whatsapp">WhatsApp</a>
+        <a class="btn btn--fantasma" href="#" data-placeholder="email">E-mail</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="rodape">
+    <div class="rodape__inner">
+      <span class="logo-mask rodape__logo" aria-hidden="true"></span>
+      <p class="rodape__slogan">Criado por geeks, feito pra quem é livre.</p>
+      <nav class="rodape__nav" aria-label="Rodapé">
+        <a href="#colecao">Coleção</a>
+        <a href="#bones">Bonés</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#manifesto">Manifesto</a>
+      </nav>
+      <p class="rodape__copy">© <span id="ano">2026</span> Bellz. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL DA ESTAMPA ============ -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-nome">
+    <button class="modal__fechar" id="modal-fechar" type="button" aria-label="Fechar">×</button>
+    <div class="modal__corpo">
+      <div class="modal__preview">
+        <div class="tee tee--grande" id="modal-tee"></div>
+      </div>
+      <div class="modal__info">
+        <p class="kicker" id="modal-universo"></p>
+        <h3 class="modal__nome" id="modal-nome"></h3>
+        <p class="modal__desc">Estampa nas costas e logo Bellz no peito. Teste a arte nas cores de camiseta abaixo.</p>
+
+        <p class="modal__rotulo">Cor da camiseta: <strong id="modal-cor-nome"></strong></p>
+        <div class="swatches swatches--tee" id="modal-cores" role="radiogroup" aria-label="Cor da camiseta"></div>
+
+        <p class="modal__rotulo">Tamanho</p>
+        <div class="tamanhos" role="radiogroup" aria-label="Tamanho">
+          <button type="button" role="radio" aria-checked="false">P</button>
+          <button type="button" role="radio" aria-checked="true">M</button>
+          <button type="button" role="radio" aria-checked="false">G</button>
+          <button type="button" role="radio" aria-checked="false">GG</button>
+          <button type="button" role="radio" aria-checked="false">XG</button>
+        </div>
+
+        <a class="btn btn--primario btn--bloco" href="../loja/index.html" id="modal-cta">Quero essa</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../compartilhado/js/catalogo.js"></script>
+  <script src="../compartilhado/js/tee.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
