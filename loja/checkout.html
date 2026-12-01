@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Finalizar compra · Loja Bellz</title>
+  <meta name="theme-color" content="#0e1013">
+  <link rel="icon" type="image/png" href="../assets/img/marca/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="css/loja.css">
+</head>
+<body data-pagina="checkout">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div id="topo-loja"></div>
+
+  <main id="conteudo" class="pagina">
+    <h1 class="pagina__titulo">Finalizar compra</h1>
+    <ol class="passos" id="passos" aria-label="Etapas">
+      <li data-passo="1">Seus dados</li>
+      <li data-passo="2">Entrega</li>
+      <li data-passo="3">Pagamento</li>
+    </ol>
+
+    <div class="duas-colunas" id="checkout">
+      <div>
+        <!-- 1. contato -->
+        <section class="bloco" data-bloco="1" aria-labelledby="b1">
+          <h2 id="b1"><span class="num">1</span>Seus dados</h2>
+          <p class="bloco__resumo" data-resumo hidden></p>
+          <form class="bloco__corpo" id="f1" novalidate>
+            <div class="campos">
+              <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required><p class="erro-msg" hidden>Digite um e-mail válido.</p></div>
+              <div class="campo campo--4"><label for="nome">Nome completo</label><input id="nome" autocomplete="name" required minlength="3"><p class="erro-msg" hidden>Digite seu nome.</p></div>
+              <div class="campo campo--2"><label for="cel">Celular</label><input id="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required minlength="14"><p class="erro-msg" hidden>Digite um celular com DDD.</p></div>
+            </div>
+            <button class="btn btn--primario" type="submit" style="margin-top:18px">Continuar</button>
+          </form>
+        </section>
+
+        <!-- 2. entrega -->
+        <section class="bloco is-fechado" data-bloco="2" aria-labelledby="b2">
+          <h2 id="b2"><span class="num">2</span>Entrega</h2>
+          <p class="bloco__resumo" data-resumo hidden></p>
+          <form class="bloco__corpo" id="f2" novalidate>
+            <div class="campos">
+              <div class="campo campo--2"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required pattern="\d{5}-\d{3}"><p class="erro-msg" hidden>CEP com 8 números.</p></div>
+              <div class="campo campo--4"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" required><p class="erro-msg" hidden>Digite a rua.</p></div>
+              <div class="campo campo--2"><label for="numero">Número</label><input id="numero" inputmode="numeric" required><p class="erro-msg" hidden>Obrigatório.</p></div>
+              <div class="campo campo--4"><label for="compl">Complemento (opcional)</label><input id="compl" autocomplete="address-line2"></div>
+              <div class="campo campo--2"><label for="bairro">Bairro</label><input id="bairro" required><p class="erro-msg" hidden>Obrigatório.</p></div>
+              <div class="campo campo--4"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2" required><p class="erro-msg" hidden>Obrigatório.</p></div>
+              <div class="campo campo--2"><label for="uf">UF</label>
+                <select id="uf" autocomplete="address-level1" required>
+                  <option value="">—</option>
+                  <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+                </select>
+                <p class="erro-msg" hidden>Escolha o estado.</p>
+              </div>
+            </div>
+            <p class="rotulo" style="margin-top:20px">Forma de envio</p>
+            <div class="opcoes-radio" id="fretes"><p class="nota">Digite o CEP para ver as opções.</p></div>
+            <button class="btn btn--primario" type="submit" style="margin-top:18px">Continuar para o pagamento</button>
+          </form>
+        </section>
+
+        <!-- 3. pagamento -->
+        <section class="bloco is-fechado" data-bloco="3" aria-labelledby="b3">
+          <h2 id="b3"><span class="num">3</span>Pagamento</h2>
+          <form class="bloco__corpo" id="f3" novalidate>
+            <div class="opcoes-radio">
+              <label class="radio-card"><input type="radio" name="pag" value="pix" checked><span><strong>Pix</strong><small>Aprovação na hora · 5% de desconto</small></span><span class="radio-card__valor" id="v-pix"></span></label>
+              <label class="radio-card"><input type="radio" name="pag" value="cartao"><span><strong>Cartão de crédito</strong><small>Em até 3x sem juros</small></span><span class="radio-card__valor" id="v-cartao"></span></label>
+              <label class="radio-card"><input type="radio" name="pag" value="boleto"><span><strong>Boleto</strong><small>Compensa em até 2 dias úteis</small></span><span class="radio-card__valor" id="v-boleto"></span></label>
+            </div>
+            <div class="aviso-pagamento" role="note">
+              <span id="ico-aviso"></span>
+              <p><strong>Pagamentos ainda não estão ativos.</strong> Ao confirmar, nada é cobrado: o pedido é só uma demonstração e fica salvo apenas neste navegador.</p>
+            </div>
+            <button class="btn btn--primario btn--bloco" type="submit" style="margin-top:18px">Confirmar pedido de demonstração</button>
+          </form>
+        </section>
+      </div>
+
+      <aside class="resumo" aria-labelledby="resumo-titulo">
+        <h2 id="resumo-titulo">Seu pedido</h2>
+        <ul class="resumo__itens" id="r-itens"></ul>
+        <dl>
+          <div><dt>Subtotal</dt><dd id="r-subtotal"></dd></div>
+          <div class="desconto" id="r-desconto-linha" hidden><dt id="r-desconto-nome">Desconto</dt><dd id="r-desconto"></dd></div>
+          <div><dt>Frete</dt><dd id="r-frete">—</dd></div>
+          <div class="total"><dt>Total</dt><dd id="r-total"></dd></div>
+        </dl>
+        <a href="carrinho.html" class="nota">Editar sacola</a>
+      </aside>
+    </div>
+
+    <div class="vazio vazio--grande" id="sem-itens" hidden>
+      <p class="vazio__titulo">Sacola vazia</p>
+      <p>Adicione algum produto antes de finalizar a compra.</p>
+      <a class="btn btn--primario" href="index.html">Ver produtos</a>
+    </div>
+  </main>
+
+  <div id="rodape-loja"></div>
+
+  <script src="../assets/js/catalogo.js"></script>
+  <script src="../assets/js/tee.js"></script>
+  <script src="js/produtos.js"></script>
+  <script src="js/loja.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

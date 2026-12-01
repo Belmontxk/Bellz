@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pedido confirmado · Loja Bellz</title>
+  <meta name="theme-color" content="#0e1013">
+  <link rel="icon" type="image/png" href="../assets/img/marca/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="css/loja.css">
+</head>
+<body data-pagina="pedido">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div id="topo-loja"></div>
+
+  <main id="conteudo" class="pagina">
+    <section class="confirmacao" id="confirmacao" aria-labelledby="ok-titulo">
+      <div class="confirmacao__selo" id="selo"></div>
+      <h1 id="ok-titulo" class="pagina__titulo" style="margin-bottom:10px">Valeu, <span id="o-nome">geek</span>!</h1>
+      <p class="confirmacao__num">Pedido <span id="o-num"></span></p>
+      <p class="secao__desc" style="margin-inline:auto">Seu pedido de demonstração foi registrado. Como os pagamentos ainda não estão ativos, nada foi cobrado e nada será enviado.</p>
+
+      <ol class="trilha" aria-label="Andamento do pedido">
+        <li class="is-feito">Pedido recebido</li>
+        <li>Pagamento aprovado</li>
+        <li>Enviado</li>
+        <li>Entregue</li>
+      </ol>
+    </section>
+
+    <div class="duas-colunas" id="detalhes" style="max-width:960px;margin:0 auto">
+      <section class="bloco" aria-labelledby="itens-titulo">
+        <h2 id="itens-titulo">Itens</h2>
+        <ul class="resumo__itens" id="o-itens" style="max-height:none"></ul>
+      </section>
+      <aside class="resumo" aria-label="Resumo do pedido" style="position:static">
+        <dl>
+          <div><dt>Subtotal</dt><dd id="o-sub"></dd></div>
+          <div class="desconto" id="o-desc-linha"><dt>Descontos</dt><dd id="o-desc"></dd></div>
+          <div><dt>Frete</dt><dd id="o-frete"></dd></div>
+          <div class="total"><dt>Total</dt><dd id="o-total"></dd></div>
+        </dl>
+        <p class="nota" id="o-info"></p>
+        <a class="btn btn--primario btn--bloco" href="index.html">Continuar comprando</a>
+        <a class="btn btn--fantasma btn--bloco" href="conta.html#pedidos">Meus pedidos</a>
+      </aside>
+    </div>
+
+    <div class="vazio vazio--grande" id="sem-pedido" hidden>
+      <p class="vazio__titulo">Pedido não encontrado</p>
+      <p>Os pedidos de demonstração ficam salvos só no navegador em que foram feitos.</p>
+      <a class="btn btn--primario" href="index.html">Ir para a loja</a>
+    </div>
+  </main>
+
+  <div id="rodape-loja"></div>
+
+  <script src="../assets/js/catalogo.js"></script>
+  <script src="../assets/js/tee.js"></script>
+  <script src="js/produtos.js"></script>
+  <script src="js/loja.js"></script>
+  <script>
+    (() => {
+      const { $, fmt, esc, icone, imagem, pedidos } = window.Loja;
+      const L = window.BELLZ_LOJA;
+      const p = pedidos.porNumero(location.hash.slice(1));
+      if (!p) { $("#confirmacao").hidden = true; $("#detalhes").hidden = true; $("#sem-pedido").hidden = false; return; }
+      $("#selo").innerHTML = icone("check");
+      $("#o-nome").textContent = p.nome || "geek";
+      $("#o-num").textContent = p.numero;
+      p.itens.forEach((i) => {
+        const prod = L.porId(i.id);
+        if (!prod) return;
+        const li = document.createElement("li");
+        const mini = document.createElement("div");
+        mini.className = "mini";
+        mini.appendChild(imagem(prod, i.cor));
+        li.appendChild(mini);
+        li.insertAdjacentHTML("beforeend", `<p>${esc(prod.nome)}<span>${esc(L.corDe(prod, i.cor).nome)} · ${esc(i.tamanho)} · ${i.qtd}x</span></p><strong>${fmt(prod.preco * i.qtd)}</strong>`);
+        $("#o-itens").appendChild(li);
+      });
+      $("#o-sub").textContent = fmt(p.subtotal);
+      $("#o-desc-linha").hidden = !p.desconto;
+      $("#o-desc").textContent = `− ${fmt(p.desconto)}`;
+      $("#o-frete").textContent = p.frete ? fmt(p.frete) : "Grátis";
+      $("#o-total").textContent = fmt(p.total);
+      $("#o-info").textContent = `${p.pagamento} · ${p.envio} · para ${p.destino}`;
+    })();
+  </script>
+</body>
+</html>

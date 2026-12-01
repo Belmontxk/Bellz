@@ -8,59 +8,10 @@
   const CATALOGO = window.CATALOGO;
   const BONES = window.BONES;
 
-  /* ---------------------------------------------------------------
-   * Camiseta em SVG: corpo recolorível + sombras + estampa por cima
-   * ------------------------------------------------------------- */
-  let teeSeq = 0;
-  const TEE_CORPO =
-    "M206 30 C236 66 364 66 394 30 L474 56 C520 80 560 118 592 160 L530 268 L466 232 " +
-    "L470 606 C384 628 216 628 130 606 L134 232 L70 268 L8 160 C40 118 80 80 126 56 Z";
-  const TEE_GOLA =
-    "M206 30 C236 66 364 66 394 30 C382 22 370 18 358 16 C336 42 264 42 242 16 C230 18 218 22 206 30 Z";
-
-  function criarTee(item, corId, { grande = false } = {}) {
-    const id = `t${++teeSeq}`;
-    const wrap = document.createElement("div");
-    wrap.className = "tee" + (grande ? " tee--grande" : "");
-    wrap.style.setProperty("--tee", CORES[corId].hex);
-    wrap.innerHTML = `
-      <svg viewBox="0 0 600 640" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="${id}-lados" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stop-color="#000" stop-opacity=".45"/>
-            <stop offset=".2" stop-color="#000" stop-opacity="0"/>
-            <stop offset=".8" stop-color="#000" stop-opacity="0"/>
-            <stop offset="1" stop-color="#000" stop-opacity=".45"/>
-          </linearGradient>
-          <radialGradient id="${id}-luz" cx=".5" cy=".28" r=".6">
-            <stop offset="0" stop-color="#fff" stop-opacity=".09"/>
-            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-          </radialGradient>
-          <filter id="${id}-sombra" x="-10%" y="-10%" width="120%" height="130%">
-            <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".55"/>
-          </filter>
-        </defs>
-        <path class="tee__corpo" d="${TEE_CORPO}" filter="url(#${id}-sombra)"/>
-        <path d="${TEE_CORPO}" fill="url(#${id}-lados)"/>
-        <path d="${TEE_CORPO}" fill="url(#${id}-luz)"/>
-        <path d="${TEE_CORPO}" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
-        <path d="${TEE_GOLA}" fill="#000" fill-opacity=".45"/>
-        <path d="M206 30 C236 66 364 66 394 30" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="6"/>
-        <g fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3" stroke-linecap="round">
-          <path d="M134 232 C140 170 142 110 136 60"/>
-          <path d="M466 232 C460 170 458 110 464 60"/>
-          <path d="M150 560 C210 540 250 560 290 548" stroke-opacity=".12"/>
-          <path d="M330 590 C380 570 420 584 452 570" stroke-opacity=".12"/>
-        </g>
-      </svg>
-      <img class="tee__arte" src="assets/img/estampas/${item.id}.webp" alt="" loading="lazy" decoding="async">
-    `;
-    return wrap;
-  }
-
-  function pintarTee(teeEl, corId) {
-    teeEl.style.setProperty("--tee", CORES[corId].hex);
-  }
+  /* Camiseta em SVG: o desenho fica em assets/js/tee.js (compartilhado com a loja) */
+  const criarTee = (item, corId, { grande = false } = {}) =>
+    window.BellzTee.criar({ estampa: item.id, cor: CORES[corId].hex, grande });
+  const pintarTee = (teeEl, corId) => window.BellzTee.pintar(teeEl, CORES[corId].hex);
 
   /* ---------------------------------------------------------------
    * Catálogo: filtros + grade
@@ -158,6 +109,7 @@
     $("#modal-universo").textContent = item.universo;
     $("#modal-nome").textContent = item.nome;
     $("#modal-cor-nome").textContent = CORES[item.cor].nome;
+    $("#modal-cta").href = `loja/produto.html#${item.id}`;
 
     modalTeeSlot.innerHTML = "";
     const tee = criarTee(item, item.cor, { grande: true });
@@ -190,7 +142,6 @@
 
   $("#modal-fechar").addEventListener("click", () => modal.close());
   modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
-  $("#modal-cta").addEventListener("click", () => modal.close());
 
   /* ---------------------------------------------------------------
    * Bonés

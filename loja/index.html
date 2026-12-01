@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Loja Bellz</title>
+  <meta name="description" content="Loja Bellz: camisetas com estampas de anime, bonés e moletons. Street geek na veia.">
+  <meta name="theme-color" content="#0e1013">
+  <link rel="icon" type="image/png" href="../assets/img/marca/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="css/loja.css">
+</head>
+<body data-pagina="vitrine">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div id="topo-loja"></div>
+
+  <main id="conteudo">
+    <!-- destaque do drop -->
+    <section class="banner" aria-labelledby="banner-titulo">
+      <div class="banner__texto">
+        <p class="kicker">Drop 01 · já disponível</p>
+        <h1 id="banner-titulo" class="banner__titulo">Veste o que<br>você <span>ama.</span></h1>
+        <p class="banner__sub">Estampas de anime com alma de rua. 17 camisetas, boné em 15 cores e o moletom da casa.</p>
+        <div class="banner__acoes">
+          <a class="btn btn--primario" href="#camisetas">Ver camisetas</a>
+          <a class="btn btn--fantasma" href="#novidades">Novidades</a>
+        </div>
+      </div>
+      <div class="banner__vitrine" aria-hidden="true" id="banner-vitrine"></div>
+    </section>
+
+    <!-- categorias rápidas -->
+    <nav class="atalhos" aria-label="Categorias">
+      <a class="atalho" href="#camisetas" style="--c: var(--marca)"><span class="atalho__img" id="atalho-camisetas"></span><span class="atalho__nome">Camisetas</span></a>
+      <a class="atalho" href="#bones" style="--c: var(--rosa)"><span class="atalho__img"><img src="../assets/img/bones/laranja.webp" alt="" loading="lazy"></span><span class="atalho__nome">Bonés</span></a>
+      <a class="atalho" href="#moletons" style="--c: var(--dourado)"><span class="atalho__img"><img src="../assets/img/fotos/moletom.webp" alt="" loading="lazy"></span><span class="atalho__nome">Moletons</span></a>
+      <a class="atalho" href="#novidades" style="--c: var(--lima)"><span class="atalho__img" id="atalho-novidades"></span><span class="atalho__nome">Novidades</span></a>
+    </nav>
+
+    <!-- catálogo -->
+    <section class="catalogo" id="catalogo" aria-labelledby="catalogo-titulo">
+      <header class="catalogo__cabeca">
+        <div>
+          <p class="kicker" id="catalogo-kicker">Loja</p>
+          <h2 id="catalogo-titulo" class="catalogo__titulo">Todos os produtos</h2>
+        </div>
+        <p class="catalogo__conta" id="catalogo-conta" aria-live="polite"></p>
+      </header>
+
+      <div class="ferramentas">
+        <div class="busca" id="busca">
+          <label class="sr" for="campo-busca">Buscar produtos</label>
+          <span class="busca__ico" aria-hidden="true"></span>
+          <input id="campo-busca" type="search" placeholder="Buscar por anime, personagem…" autocomplete="off">
+        </div>
+        <div class="ferramentas__dir">
+          <button class="btn btn--fantasma btn--mini filtros-btn" type="button" id="abrir-filtros" aria-controls="painel-filtros" aria-expanded="false">Filtros <span id="filtros-n" hidden></span></button>
+          <label class="ordem">
+            <span class="sr">Ordenar por</span>
+            <select id="ordem">
+              <option value="destaque">Destaques</option>
+              <option value="novos">Novidades primeiro</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="az">Nome (A–Z)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="catalogo__corpo">
+        <aside class="painel-filtros" id="painel-filtros" aria-label="Filtros">
+          <fieldset>
+            <legend>Categoria</legend>
+            <div class="opcoes" id="f-categoria"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Universo</legend>
+            <div class="opcoes" id="f-universo"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Tamanho</legend>
+            <div class="opcoes opcoes--tam" id="f-tamanho"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Preço</legend>
+            <div class="opcoes" id="f-preco"></div>
+          </fieldset>
+          <button class="btn btn--fantasma btn--mini btn--bloco" type="button" id="limpar-filtros">Limpar filtros</button>
+        </aside>
+
+        <div class="catalogo__lista">
+          <ul class="vitrine" id="vitrine"></ul>
+          <div class="vazio vazio--grande" id="vitrine-vazia" hidden>
+            <p class="vazio__titulo">Nada por aqui.</p>
+            <p>Nenhum produto bate com esses filtros. Tenta outra busca ou limpa os filtros.</p>
+            <button class="btn btn--primario" type="button" id="limpar-vazio">Limpar filtros</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rodape-loja"></div>
+
+  <script src="../assets/js/catalogo.js"></script>
+  <script src="../assets/js/tee.js"></script>
+  <script src="js/produtos.js"></script>
+  <script src="js/loja.js"></script>
+  <script src="js/vitrine.js"></script>
+</body>
+</html>

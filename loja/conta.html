@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minha conta · Loja Bellz</title>
+  <meta name="theme-color" content="#0e1013">
+  <link rel="icon" type="image/png" href="../assets/img/marca/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="css/loja.css">
+</head>
+<body data-pagina="conta">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div id="topo-loja"></div>
+
+  <main id="conteudo" class="pagina">
+    <h1 class="pagina__titulo" id="conta-titulo">Minha conta</h1>
+
+    <!-- sem login -->
+    <div class="duas-colunas duas-iguais" id="entrar-area">
+      <section class="bloco" aria-labelledby="t-entrar">
+        <h2 id="t-entrar">Entrar</h2>
+        <form id="f-entrar" novalidate>
+          <div class="campos">
+            <div class="campo"><label for="e-email">E-mail</label><input id="e-email" type="email" autocomplete="email" required><p class="erro-msg" hidden>Digite um e-mail válido.</p></div>
+            <div class="campo"><label for="e-senha">Senha</label><input id="e-senha" type="password" autocomplete="current-password" required minlength="6"><p class="erro-msg" hidden>Mínimo de 6 caracteres.</p></div>
+          </div>
+          <button class="btn btn--primario btn--bloco" type="submit" style="margin-top:18px">Entrar</button>
+        </form>
+      </section>
+      <section class="bloco" aria-labelledby="t-criar">
+        <h2 id="t-criar">Criar conta</h2>
+        <form id="f-criar" novalidate>
+          <div class="campos">
+            <div class="campo"><label for="c-nome">Nome</label><input id="c-nome" autocomplete="name" required minlength="2"><p class="erro-msg" hidden>Digite seu nome.</p></div>
+            <div class="campo"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" required><p class="erro-msg" hidden>Digite um e-mail válido.</p></div>
+            <div class="campo"><label for="c-senha">Senha</label><input id="c-senha" type="password" autocomplete="new-password" required minlength="6"><p class="erro-msg" hidden>Mínimo de 6 caracteres.</p></div>
+          </div>
+          <button class="btn btn--fantasma btn--bloco" type="submit" style="margin-top:18px">Criar conta</button>
+        </form>
+      </section>
+      <p class="nota" style="grid-column:1/-1">Conta de demonstração: nada é enviado para servidor e a senha não é guardada. Seus favoritos e pedidos ficam salvos neste navegador.</p>
+    </div>
+
+    <!-- área logada / favoritos e pedidos -->
+    <div id="painel">
+      <div class="abas" role="tablist" aria-label="Minha conta">
+        <button type="button" role="tab" id="aba-pedidos" aria-controls="p-pedidos" aria-selected="true">Meus pedidos</button>
+        <button type="button" role="tab" id="aba-favoritos" aria-controls="p-favoritos" aria-selected="false">Favoritos <span id="n-fav"></span></button>
+        <button type="button" role="tab" id="aba-dados" aria-controls="p-dados" aria-selected="false">Meus dados</button>
+      </div>
+      <section id="p-pedidos" role="tabpanel" aria-labelledby="aba-pedidos"></section>
+      <section id="p-favoritos" role="tabpanel" aria-labelledby="aba-favoritos" hidden>
+        <ul class="vitrine" id="lista-fav"></ul>
+      </section>
+      <section id="p-dados" role="tabpanel" aria-labelledby="aba-dados" hidden>
+        <div class="bloco" style="max-width:520px">
+          <h2>Meus dados</h2>
+          <p id="dados-txt" class="bloco__resumo"></p>
+          <button class="btn btn--fantasma btn--mini" type="button" id="sair" style="margin-top:16px">Sair da conta</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="rodape-loja"></div>
+
+  <script src="../assets/js/catalogo.js"></script>
+  <script src="../assets/js/tee.js"></script>
+  <script src="js/produtos.js"></script>
+  <script src="js/loja.js"></script>
+  <script src="js/conta.js"></script>
+</body>
+</html>

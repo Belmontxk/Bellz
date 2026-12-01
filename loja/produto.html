@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Produto · Loja Bellz</title>
+  <meta name="theme-color" content="#0e1013">
+  <link rel="icon" type="image/png" href="../assets/img/marca/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="css/loja.css">
+</head>
+<body data-pagina="produto">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div id="topo-loja"></div>
+
+  <main id="conteudo">
+    <nav class="migalhas" aria-label="Você está em">
+      <ol>
+        <li><a href="index.html">Loja</a></li>
+        <li><a href="index.html" id="migalha-categoria">Produtos</a></li>
+        <li aria-current="page" id="migalha-nome">Produto</li>
+      </ol>
+    </nav>
+
+    <article class="produto" id="produto">
+      <div class="galeria">
+        <div class="galeria__miniaturas" id="miniaturas" role="tablist" aria-label="Fotos do produto"></div>
+        <div class="galeria__principal" id="foto-principal" role="tabpanel"></div>
+      </div>
+
+      <div class="compra">
+        <header>
+          <p class="compra__universo" id="p-universo"></p>
+          <h1 class="compra__nome" id="p-nome">Produto</h1>
+        </header>
+
+        <div class="compra__preco">
+          <span id="p-preco"></span>
+          <p class="compra__parcelas" id="p-parcelas"></p>
+          <p class="compra__pix" id="p-pix"></p>
+        </div>
+
+        <div>
+          <p class="rotulo"><span>Cor: <strong id="p-cor-nome"></strong></span></p>
+          <div class="swatches" id="p-cores" role="radiogroup" aria-label="Cor"></div>
+        </div>
+
+        <div>
+          <p class="rotulo"><span>Tamanho: <strong id="p-tam-nome">escolha</strong></span><button type="button" id="abrir-medidas">Guia de medidas</button></p>
+          <div class="tamanhos-loja" id="p-tamanhos" role="radiogroup" aria-label="Tamanho"></div>
+          <p class="erro-msg" id="tam-erro" hidden>Escolha um tamanho para continuar.</p>
+        </div>
+
+        <div class="comprar">
+          <div class="qtd" role="group" aria-label="Quantidade">
+            <button type="button" id="qtd-menos" aria-label="Diminuir">−</button>
+            <output id="qtd" aria-live="polite">1</output>
+            <button type="button" id="qtd-mais" aria-label="Aumentar">+</button>
+          </div>
+          <button class="btn btn--primario" type="button" id="adicionar">Adicionar à sacola</button>
+          <button class="fav" type="button" id="p-fav" aria-pressed="false" aria-label="Favoritar"></button>
+        </div>
+
+        <section class="frete" aria-labelledby="frete-titulo">
+          <h2 id="frete-titulo"><span id="ico-frete"></span>Calcular frete</h2>
+          <form class="campo-linha" id="form-frete" novalidate>
+            <label class="sr" for="cep">CEP</label>
+            <input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9">
+            <button class="btn btn--fantasma btn--mini" type="submit">Calcular</button>
+          </form>
+          <ul class="frete__lista" id="frete-lista"></ul>
+          <p class="nota">Valores simulados. O frete real será definido quando a loja ativar os pagamentos.</p>
+        </section>
+
+        <div class="acordeao">
+          <details open>
+            <summary>Descrição</summary>
+            <div class="conteudo"><p id="p-desc"></p></div>
+          </details>
+          <details>
+            <summary>Detalhes do produto</summary>
+            <div class="conteudo"><ul id="p-detalhes"></ul></div>
+          </details>
+          <details>
+            <summary>Cuidados</summary>
+            <div class="conteudo"><ul id="p-cuidados"></ul></div>
+          </details>
+          <details>
+            <summary>Trocas e devoluções</summary>
+            <div class="conteudo"><p>Primeira troca grátis em até 30 dias após o recebimento. Veja as regras em <a href="ajuda.html#trocas">Trocas e devoluções</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </article>
+
+    <section class="relacionados" aria-labelledby="rel-titulo">
+      <h2 id="rel-titulo">Combina com</h2>
+      <ul class="vitrine" id="relacionados"></ul>
+    </section>
+  </main>
+
+  <dialog class="modal-loja" id="medidas" aria-labelledby="medidas-titulo">
+    <button class="modal__fechar" type="button" id="fechar-medidas" aria-label="Fechar">×</button>
+    <h2 id="medidas-titulo">Guia de medidas</h2>
+    <div id="medidas-conteudo"></div>
+  </dialog>
+
+  <div id="rodape-loja"></div>
+
+  <script src="../assets/js/catalogo.js"></script>
+  <script src="../assets/js/tee.js"></script>
+  <script src="js/produtos.js"></script>
+  <script src="js/medidas.js"></script>
+  <script src="js/loja.js"></script>
+  <script src="js/produto.js"></script>
+</body>
+</html>

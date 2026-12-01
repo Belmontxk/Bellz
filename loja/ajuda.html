@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ajuda · Loja Bellz</title>
+  <meta name="theme-color" content="#0e1013">
+  <link rel="icon" type="image/png" href="../assets/img/marca/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="css/loja.css">
+</head>
+<body data-pagina="ajuda">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div id="topo-loja"></div>
+
+  <!-- ⚠ TEXTOS PROVISÓRIOS: prazos, regras de troca e medidas precisam ser revisados pelo time. -->
+  <main id="conteudo" class="pagina">
+    <h1 class="pagina__titulo">Central de ajuda</h1>
+    <div class="ajuda">
+      <nav class="ajuda__indice" aria-label="Assuntos">
+        <a href="#tamanhos">Guia de tamanhos</a>
+        <a href="#envio">Envio e prazos</a>
+        <a href="#trocas">Trocas e devoluções</a>
+        <a href="#pagamento">Pagamento</a>
+        <a href="#faq">Perguntas frequentes</a>
+        <a href="#contato">Fale com a gente</a>
+      </nav>
+
+      <div class="ajuda__conteudo">
+        <section id="tamanhos" aria-labelledby="h-tam">
+          <h2 id="h-tam">Guia de tamanhos</h2>
+          <p><strong>Camisetas</strong></p>
+          <div id="tab-camisetas"></div>
+          <p style="margin-top:22px"><strong>Moletons</strong></p>
+          <div id="tab-moletons"></div>
+        </section>
+
+        <section id="envio" aria-labelledby="h-envio">
+          <h2 id="h-envio">Envio e prazos</h2>
+          <p>Os pedidos são separados em até <strong>2 dias úteis</strong> depois da confirmação do pagamento. O prazo de entrega começa a contar a partir do envio e aparece na sacola quando você digita o CEP.</p>
+          <p>Pedidos acima de <strong>R$ 299</strong> têm frete econômico grátis para todo o Brasil. Assim que o pedido sair, você recebe o código de rastreio por e-mail.</p>
+        </section>
+
+        <section id="trocas" aria-labelledby="h-trocas">
+          <h2 id="h-trocas">Trocas e devoluções</h2>
+          <p>Você tem <strong>30 dias</strong> após o recebimento para trocar por outro tamanho, cor ou produto. A primeira troca de cada pedido é por nossa conta.</p>
+          <p>Se preferir devolver, o prazo é de <strong>7 dias</strong> após o recebimento, como manda o Código de Defesa do Consumidor, e o valor volta pela mesma forma de pagamento.</p>
+          <p>A peça precisa estar sem uso, sem lavagem e com a etiqueta.</p>
+        </section>
+
+        <section id="pagamento" aria-labelledby="h-pag">
+          <h2 id="h-pag">Pagamento</h2>
+          <p>Aceitaremos <strong>Pix</strong> (com 5% de desconto), <strong>cartão de crédito</strong> em até 3x sem juros e <strong>boleto</strong>.</p>
+          <p>Enquanto a loja está em pré-lançamento, os pagamentos não estão ativos e os pedidos feitos aqui são apenas de demonstração.</p>
+        </section>
+
+        <section id="faq" aria-labelledby="h-faq">
+          <h2 id="h-faq">Perguntas frequentes</h2>
+          <div class="acordeao">
+            <details><summary>As estampas desbotam?</summary><div class="conteudo"><p>Seguindo os cuidados da etiqueta (lavar do avesso, em água fria e sem passar ferro sobre a estampa), a arte dura muito tempo.</p></div></details>
+            <details><summary>A modelagem é unissex?</summary><div class="conteudo"><p>Sim. As camisetas têm modelagem regular unissex. Na dúvida, confira o guia de tamanhos acima.</p></div></details>
+            <details><summary>Vocês fazem estampa personalizada?</summary><div class="conteudo"><p>Ainda não, mas aceitamos sugestões de personagem pro próximo drop. Manda pra gente!</p></div></details>
+            <details><summary>Tem loja física?</summary><div class="conteudo"><p>Por enquanto a Bellz é só online, mas aparecemos em eventos geek. Fica de olho no Instagram.</p></div></details>
+            <details><summary>Como acompanho meu pedido?</summary><div class="conteudo"><p>Em <a href="conta.html#pedidos">Minha conta → Meus pedidos</a>, ou pelo código de rastreio enviado por e-mail.</p></div></details>
+          </div>
+        </section>
+
+        <section id="contato" aria-labelledby="h-contato" style="border-bottom:0">
+          <h2 id="h-contato">Fale com a gente</h2>
+          <p>Respondemos de segunda a sexta, das 10h às 18h.</p>
+          <!-- TODO: trocar pelos contatos oficiais -->
+          <div class="banner__acoes">
+            <a class="btn btn--primario" href="#" data-placeholder="whatsapp">WhatsApp</a>
+            <a class="btn btn--fantasma" href="#" data-placeholder="instagram">Instagram</a>
+            <a class="btn btn--fantasma" href="#" data-placeholder="email">E-mail</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="rodape-loja"></div>
+
+  <script src="../assets/js/catalogo.js"></script>
+  <script src="../assets/js/tee.js"></script>
+  <script src="js/produtos.js"></script>
+  <script src="js/medidas.js"></script>
+  <script src="js/loja.js"></script>
+  <script>
+    document.getElementById("tab-camisetas").innerHTML = window.tabelaMedidas("camisetas");
+    document.getElementById("tab-moletons").innerHTML = window.tabelaMedidas("moletons");
+    document.querySelectorAll("[data-placeholder]").forEach((a) =>
+      a.addEventListener("click", (e) => { if (a.getAttribute("href") === "#") { e.preventDefault(); window.Loja.toast("Contato oficial em breve"); } }));
+  </script>
+</body>
+</html>

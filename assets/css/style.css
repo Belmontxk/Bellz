@@ -64,6 +64,7 @@ body {
   overflow-x: clip;
 }
 img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 h1, h2, h3, h4 { margin: 0; line-height: 1; }
@@ -331,6 +332,10 @@ p { margin: 0; }
   transition: opacity .3s ease;
 }
 .tee__tecido { mix-blend-mode: multiply; pointer-events: none; }
+/* logo Bellz aplicado na camiseta (frente: peito; arte "logo": costas) */
+.tee__logo-peito, .tee__logo-costas { position: absolute; --logo-cor: var(--tee-logo, var(--marca)); }
+.tee__logo-peito { left: 55%; top: 22%; width: 14%; }
+.tee__logo-costas { left: 27%; top: 22%; width: 46%; }
 
 /* ==========================================================================
    BONÉS
