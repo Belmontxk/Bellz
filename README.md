@@ -15,6 +15,7 @@ python3 -m http.server 8000
 | Seção | O que tem |
 |---|---|
 | Hero | Foto do ensaio, título "É street geek na veia." e as chamadas principais |
+| Filme | Vídeo do Drop 01 numa moldura de celular. Toca sem som quando aparece; o botão de play liga o som desde o começo |
 | Coleção | 16 estampas com filtro por universo. Ao tocar numa estampa abre um modal com a camiseta em 5 cores e os tamanhos |
 | Bonés | Os 15 bonés com seletor de cor |
 | Lookbook | Fotos do Ensaio Bellz |
@@ -34,6 +35,7 @@ assets/
   img/fotos/           Ensaio Bellz
   img/bones/           bonés nas 15 cores
   img/marca/           logo, favicons e imagem de compartilhamento
+  video/               filme do Drop 01 (MP4 comprimido) e a imagem de capa
 ```
 
 ## Como adicionar uma estampa

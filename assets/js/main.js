@@ -293,7 +293,7 @@
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    ["inicio", "colecao", "bones", "lookbook", "manifesto", "contato"].forEach((id) => ativo.observe(document.getElementById(id)));
+    ["inicio", "filme", "colecao", "bones", "lookbook", "manifesto", "contato"].forEach((id) => ativo.observe(document.getElementById(id)));
 
     // entrada suave das seções
     const rev = new IntersectionObserver(
@@ -302,7 +302,7 @@
       }),
       { rootMargin: "0px 0px -8% 0px" }
     );
-    $$(".secao__cabeca, .bones__vitrine, .bones__info, .mosaico__item, .manifesto__intro, .pilar, .valor, .contato")
+    $$(".secao__cabeca, .filme__texto, .filme__palco, .bones__vitrine, .bones__info, .mosaico__item, .manifesto__intro, .pilar, .valor, .contato")
       .forEach((el) => { el.classList.add("revelar"); rev.observe(el); });
   }
 
@@ -420,6 +420,57 @@
     void palcoBone.offsetWidth;
     palcoBone.classList.add("is-pulando");
   });
+
+  /* ---------- filme do Drop 01 ---------- */
+  const filme = $(".filme");
+  const video = $("#filme-video");
+  const btnSom = $("#filme-som");
+  const btnPlay = $("#filme-play");
+  const barra = $("#filme-progresso");
+  let assistindo = false; // a pessoa apertou play com som
+
+  const tocar = () => video.play().catch(() => {});
+  function definirSom(ligado) {
+    video.muted = !ligado;
+    btnSom.setAttribute("aria-pressed", String(ligado));
+    $("#filme-som-texto").textContent = ligado ? "Som ligado" : "Ligar som";
+    filme.classList.toggle("is-com-som", ligado);
+  }
+  btnPlay.addEventListener("click", () => {
+    assistindo = true;
+    video.currentTime = 0;
+    video.loop = false;
+    definirSom(true);
+    tocar();
+  });
+  btnSom.addEventListener("click", () => {
+    const ligar = video.muted;
+    if (ligar) assistindo = true;
+    definirSom(ligar);
+    tocar();
+  });
+  video.addEventListener("click", () => (video.paused ? tocar() : video.pause()));
+  video.addEventListener("timeupdate", () => {
+    if (video.duration) barra.style.setProperty("--p", (video.currentTime / video.duration).toFixed(4));
+  });
+  video.addEventListener("ended", () => {
+    // terminou com som: volta para o loop mudo
+    assistindo = false;
+    video.loop = true;
+    definirSom(false);
+    tocar();
+  });
+
+  // toca mudo quando aparece na tela e pausa quando sai (economiza bateria e dados)
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) {
+        if (animar || assistindo) tocar();
+      } else if (!video.paused) {
+        video.pause();
+      }
+    }, { threshold: 0.35 }).observe(video);
+  }
 
   if (!animar) return; // daqui pra baixo, só movimento
 

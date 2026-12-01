@@ -42,6 +42,7 @@
       </a>
 
       <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#filme">Filme</a>
         <a href="#colecao">Coleção</a>
         <a href="#bones">Bonés</a>
         <a href="#lookbook">Lookbook</a>
@@ -117,6 +118,39 @@
         </div>
       </div>
     </div>
+
+    <!-- ============ FILME ============ -->
+    <section class="secao filme" id="filme" aria-labelledby="filme-titulo">
+      <div class="filme__texto">
+        <p class="kicker">Drop 01 em movimento</p>
+        <h2 id="filme-titulo" class="secao__titulo" data-splat="#e53087">
+          Aperta<br>o play
+          <svg class="doodle doodle--raio doodle--titulo" style="--d:.4s" viewBox="0 0 60 80" aria-hidden="true"><path pathLength="1" d="M36 4 L12 42 L30 42 L20 76 L50 30 L32 30 L44 4 Z"/></svg>
+        </h2>
+        <p class="secao__desc">Patins, skate, concreto e pôr do sol. O Drop 01 rodando pela cidade do jeito que ele foi feito pra ser usado.</p>
+        <p class="filme__duracao" aria-hidden="true"><span>1:23</span> com som ligado é melhor</p>
+      </div>
+
+      <div class="filme__palco">
+        <svg class="doodle doodle--seta-filme" style="--d:.6s" viewBox="0 0 90 60" aria-hidden="true"><path pathLength="1" d="M8 6 C 50 4, 70 20, 62 52 M50 40 L62 53 L74 41"/></svg>
+        <div class="filme__celular">
+          <video id="filme-video" class="filme__video" src="assets/video/bellz-drop01.mp4" poster="assets/video/bellz-drop01-poster.jpg"
+                 playsinline muted loop preload="metadata" width="480" height="848"
+                 aria-label="Filme do Drop 01 da Bellz: pessoas andando de patins e skate com as camisetas da marca"></video>
+          <button class="filme__play" id="filme-play" type="button" aria-label="Assistir o filme com som">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="filme__barra" aria-hidden="true"><span id="filme-progresso"></span></div>
+          <button class="filme__som" id="filme-som" type="button" aria-pressed="false">
+            <span class="filme__som-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mudo" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span id="filme-som-texto">Ligar som</span>
+          </button>
+        </div>
+        <span class="adesivo adesivo--filme">▶ drop 01</span>
+      </div>
+    </section>
 
     <!-- ============ COLEÇÃO ============ -->
     <section class="secao" id="colecao" aria-labelledby="colecao-titulo">
