@@ -10,7 +10,7 @@ A loja virtual da Bellz. Endereço: `/loja/`.
 
 | Página | Endereço | O que tem |
 |---|---|---|
-| **Vitrine** | `index.html` | Destaque do drop, atalhos por categoria, busca, filtros (categoria, anime, tamanho, preço), ordenação e a grade de produtos |
+| **Vitrine** | `index.html` | Banner deslizante com 4 destaques, atalhos por categoria, busca, filtros (categoria, anime, tamanho, preço), ordenação e a grade de produtos |
 | **Produto** | `produto.html#<id>` | Imagens de costas, frente e detalhe, troca de cor, tamanho com guia de medidas, quantidade, favoritar, frete por CEP, descrição, cuidados e "Combina com" |
 | **Sacola** | `carrinho.html` | Itens, quantidades, barra "faltam R$ X para o frete grátis", frete, cupom e resumo |
 | **Checkout** | `checkout.html` | 3 etapas: seus dados → entrega → pagamento (Pix, cartão ou boleto). **Não pede número de cartão** |
@@ -42,7 +42,8 @@ loja/
     ├── produtos.js    📦 DADOS: produtos, preços, categorias, frete grátis, cupons
     ├── medidas.js     📏 DADOS: tabelas de medidas
     ├── loja.js        ⚙️ NÚCLEO: topo, rodapé, sacola, favoritos, pedidos, frete, cards
-    ├── vitrine.js     Página: vitrine
+    ├── vitrine.js     Página: vitrine (busca, filtros e grade)
+    ├── banner.js      Página: vitrine (banner deslizante)
     ├── produto.js     Página: produto
     ├── carrinho.js    Página: sacola
     ├── checkout.js    Página: checkout
@@ -63,6 +64,17 @@ loja/
 ```
 
 A ordem importa: cada arquivo usa o que os anteriores criaram.
+
+### Banner deslizante da vitrine
+O topo da vitrine tem 4 destaques lado a lado que deslizam para a esquerda a cada 6 segundos: **Drop 01**, **Bonés em 15 cores**, **Moletom da casa** e **Drop 02 em breve** (com contagem regressiva).
+
+- **Textos, botões e fotos:** cada destaque é um `<div class="slide">` em `index.html`. A cor de cada um vem de `--c` (título e chamada) e `--brilho` (luz atrás da imagem), no `style` do próprio slide.
+- **Camisetas do banner, cores do boné e camisetas borradas do Drop 02:** `js/banner.js`, no começo do arquivo.
+- **Tempo de cada destaque:** `TEMPO` em `js/banner.js`.
+- **Data do Drop 02:** `DROP02_EM` em `js/produtos.js` (**PROVISÓRIO**).
+- **Adicionar ou tirar um destaque:** copie ou apague um `<div class="slide">` e ajuste o "1 de 4" do `aria-label` de cada um. Bolinhas e contador se ajustam sozinhos.
+- O botão "Quero saber" leva ao cadastro de e-mail do rodapé.
+- Dá para arrastar com o mouse ou o dedo. Ele para ao passar o mouse, com o foco do teclado dentro e no botão de pausa. Quem ativou "reduzir movimento" no aparelho vê o banner parado (dá play pelo botão, e aí a troca é sem deslize).
 
 ### Topo e rodapé
 Não estão escritos em cada HTML. Toda página tem `<div id="topo-loja"></div>` e `<div id="rodape-loja"></div>`, e o `loja.js` preenche os dois. **Para mudar o menu ou o rodapé, edite `montarTopo` e `montarRodape` em `js/loja.js`.** Muda em todas as páginas de uma vez.

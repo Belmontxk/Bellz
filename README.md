@@ -84,6 +84,7 @@ Depois abra no navegador:
 | Tabela de medidas | `loja/js/medidas.js` |
 | Regra de frete (simulada) | `opcoesFrete` em `loja/js/loja.js` |
 | Menu e rodapé da loja | `montarTopo` e `montarRodape` em `loja/js/loja.js` |
+| Destaques do banner deslizante da vitrine | slides em `loja/index.html` + `loja/js/banner.js` |
 | Textos de envio, trocas e perguntas frequentes | `loja/ajuda.html` |
 | Textos da landing (hero, manifesto, valores) | `landing/index.html` |
 | Animações da landing | `landing/css/landing.css` (seção "GRAFITE") e `landing/js/landing.js` |
@@ -114,6 +115,7 @@ Cada `git push` na `main` atualiza o site automaticamente.
 
 - [ ] Contatos oficiais: Instagram, WhatsApp e e-mail (`data-placeholder` em `landing/index.html` e `loja/ajuda.html`)
 - [ ] Preços, parcelamento e desconto do Pix (`loja/js/produtos.js`, marcados como `PROVISÓRIO`)
+- [ ] Data do Drop 02 na contagem do banner da loja (`DROP02_EM` em `loja/js/produtos.js`)
 - [ ] Medidas reais, textos de tecido e cuidados, regras de troca e prazos
 - [ ] Frete real (hoje é uma simulação pela região do CEP)
 - [ ] Pagamento real (Mercado Pago, Stripe, Pagar.me…), estoque e pedidos de verdade: precisam de um servidor ou de uma plataforma de e-commerce

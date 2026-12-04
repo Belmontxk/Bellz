@@ -124,6 +124,8 @@
     // Frete: simulação só para o design (PROVISÓRIO)
     FRETE_GRATIS_ACIMA: 299,
     CUPONS: { BELLZ10: 0.1 }, // cupom de demonstração
+    // Data do Drop 02 usada na contagem do banner (PROVISÓRIO: o time define a data real)
+    DROP02_EM: "2027-01-15T20:00:00-03:00",
     porId: (id) => PRODUTOS.find((p) => p.id === id),
     corDe,
   };

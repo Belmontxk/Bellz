@@ -5,14 +5,7 @@
   const L = window.BELLZ_LOJA;
   const P = L.PRODUTOS;
 
-  /* ---------- banner e atalhos ---------- */
-  const banner = $("#banner-vitrine");
-  [["makima", "grafite"], ["goku", "preto"], ["luffy-g5", "roxo"]].forEach(([id, cor], i) => {
-    const d = document.createElement("div");
-    d.className = `banner__tee banner__tee--${i}`;
-    d.appendChild(imagem(L.porId(id), cor, { lazy: false }));
-    banner.appendChild(d);
-  });
+  /* ---------- atalhos (o banner fica em banner.js) ---------- */
   $("#atalho-camisetas").appendChild(imagem(L.porId("rengoku"), "preto"));
   $("#atalho-novidades").appendChild(imagem(L.porId("asuka"), "vinho"));
 

@@ -18,18 +18,91 @@
   <div id="topo-loja"></div>
 
   <main id="conteudo">
-    <!-- destaque do drop -->
-    <section class="banner" aria-labelledby="banner-titulo">
-      <div class="banner__texto">
-        <p class="kicker">Drop 01 · já disponível</p>
-        <h1 id="banner-titulo" class="banner__titulo">Veste o que<br>você <span>ama.</span></h1>
-        <p class="banner__sub">Estampas de anime com alma de rua. 17 camisetas, boné em 15 cores e o moletom da casa.</p>
-        <div class="banner__acoes">
-          <a class="btn btn--primario" href="#camisetas">Ver camisetas</a>
-          <a class="btn btn--fantasma" href="#novidades">Novidades</a>
+    <!-- banner deslizante: 4 destaques (js/banner.js faz o carrossel) -->
+    <section class="banner" id="banner" aria-roledescription="carrossel" aria-label="Destaques da loja">
+      <div class="banner__janela" id="banner-janela">
+        <div class="banner__trilho" id="banner-trilho">
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 de 4: Drop 01" style="--c: var(--marca); --brilho: rgba(226,85,37,.35)">
+            <div class="slide__texto">
+              <p class="kicker">Drop 01 · já disponível</p>
+              <h1 class="banner__titulo">Veste o que<br>você <span>ama.</span></h1>
+              <p class="banner__sub">Estampas de anime com alma de rua. 17 camisetas, boné em 15 cores e o moletom da casa.</p>
+              <div class="banner__acoes">
+                <a class="btn btn--primario" href="#camisetas">Ver camisetas</a>
+                <a class="btn btn--fantasma" href="#novidades">Novidades</a>
+              </div>
+            </div>
+            <div class="slide__visual" aria-hidden="true"><div class="banner__vitrine" id="banner-vitrine"></div></div>
+          </div>
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 de 4: Bonés" style="--c: var(--dourado); --brilho: rgba(252,174,30,.3)">
+            <div class="slide__texto">
+              <p class="kicker">Aba reta · logo bordado</p>
+              <h2 class="banner__titulo">Um boné,<br>15 <span>cores.</span></h2>
+              <p class="banner__sub">O logo Bellz bordado em alto-relevo na frente. Escolhe a cor que combina com a sua estampa.</p>
+              <div class="banner__acoes">
+                <a class="btn btn--primario" href="#bones">Ver bonés</a>
+              </div>
+            </div>
+            <div class="slide__visual" aria-hidden="true">
+              <div class="banner__bone"><img src="../compartilhado/img/bones/laranja.webp" alt="" width="320" height="320" loading="lazy"></div>
+              <div class="banner__cores" id="banner-cores"></div>
+              <span class="banner__adesivo">15 cores</span>
+            </div>
+          </div>
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 de 4: Moletom" style="--c: var(--lima); --brilho: rgba(196,206,63,.25)">
+            <div class="slide__texto">
+              <p class="kicker">Pro rolê que vira noite</p>
+              <h2 class="banner__titulo">Moletom<br>da <span>casa.</span></h2>
+              <p class="banner__sub">Canguru com capuz e o logo Bellz laranja no peito. Quentinho e street.</p>
+              <div class="banner__acoes">
+                <a class="btn btn--primario" href="#moletons">Ver moletom</a>
+                <a class="btn btn--fantasma" href="#catalogo">Ver tudo</a>
+              </div>
+            </div>
+            <div class="slide__visual" aria-hidden="true">
+              <figure class="banner__polaroid">
+                <img src="../compartilhado/img/fotos/moletom.webp" alt="" loading="lazy">
+                <figcaption>moletom da casa</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="4 de 4: Drop 02 em breve" style="--c: var(--rosa-choque); --brilho: rgba(217,0,108,.3)">
+            <div class="slide__texto">
+              <p class="kicker">Em breve</p>
+              <h2 class="banner__titulo">Drop 02<br>vem <span>aí.</span></h2>
+              <p class="banner__sub">Novas estampas chegando. Entra pra lista e fica sabendo antes de todo mundo.</p>
+              <div class="banner__acoes">
+                <a class="btn btn--primario" href="#news" data-ir-news>Quero saber</a>
+              </div>
+            </div>
+            <div class="slide__visual">
+              <div class="banner__misterio" id="banner-misterio" aria-hidden="true"></div>
+              <p class="contagem" id="contagem" aria-label="Contagem para o Drop 02">
+                <span class="contagem__item"><b data-c="d">00</b><small>dias</small></span>
+                <span class="contagem__item"><b data-c="h">00</b><small>horas</small></span>
+                <span class="contagem__item"><b data-c="m">00</b><small>min</small></span>
+                <span class="contagem__item"><b data-c="s">00</b><small>seg</small></span>
+              </p>
+            </div>
+          </div>
+
         </div>
       </div>
-      <div class="banner__vitrine" aria-hidden="true" id="banner-vitrine"></div>
+
+      <div class="banner__controles" id="banner-controles" hidden>
+        <button class="banner__ctl" type="button" id="banner-ant" aria-label="Destaque anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="banner__pontos" id="banner-pontos"></div>
+        <button class="banner__ctl" type="button" id="banner-prox" aria-label="Próximo destaque"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="banner__ctl" type="button" id="banner-pausa" aria-pressed="false" aria-label="Pausar destaques">
+          <svg class="ico-pausa" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <span class="banner__contador" id="banner-contador">01 / 04</span>
+      </div>
     </section>
 
     <!-- categorias rápidas -->
@@ -111,5 +184,6 @@
   <script src="js/produtos.js"></script>
   <script src="js/loja.js"></script>
   <script src="js/vitrine.js"></script>
+  <script src="js/banner.js"></script>
 </body>
 </html>
