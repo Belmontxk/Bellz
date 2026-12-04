@@ -291,7 +291,7 @@
 
 /* ==========================================================================
    GRAFITE — camada de animações
-   Tudo aqui some com prefers-reduced-motion (ver o bloco final).
+   Tudo aqui para quando o botão de animações desliga (classe .sem-movimento).
    ========================================================================== */
 
 /* ---------- parede de spray no hero ---------- */
@@ -528,14 +528,16 @@
   to { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; }
 }
 
-/* ---------- movimento reduzido: tudo parado e visível ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .doodle :is(path, circle) { stroke-dashoffset: 0; }
-  .splat { transform: none; }
-  .gota { animation: none; }
-  .pingo { display: none; }
-  .spray, .spray-dica { display: none; }
-}
+/* ---------- animações desligadas pelo botão: tudo parado e visível ---------- */
+.sem-movimento .doodle :is(path, circle) { stroke-dashoffset: 0; }
+.sem-movimento .splat { transform: none; }
+.sem-movimento .gota { animation: none; }
+.sem-movimento .pingo { display: none; }
+.sem-movimento :is(.spray, .spray-dica) { display: none; }
+
+/* botão de animações no topo da landing */
+.topo__inner .menu { margin-left: auto; }
+@media (max-width: 860px) { .topo__inner .btn-movimento { margin-left: auto; margin-right: -12px; } }
 
 /* ==========================================================================
    FILME — vídeo do Drop 01 numa moldura de celular

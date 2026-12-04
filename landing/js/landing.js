@@ -198,16 +198,17 @@
   // gira sozinho enquanto a seção está na tela; um toque assume o controle
   let autoCor = null;
   let manual = false;
-  const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // animações ligadas? (botão do topo, em compartilhado/js/movimento.js)
+  const animar = () => (window.BellzMovimento ? window.BellzMovimento.ligado() : true);
   $("#cores-logo").addEventListener("click", () => {
     manual = true;
     clearInterval(autoCor);
     autoCor = null;
     trocarCor();
   });
-  if (!semMovimento && "IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window) {
     new IntersectionObserver(([en]) => {
-      if (en.isIntersecting && !manual && autoCor === null) autoCor = setInterval(trocarCor, 1400);
+      if (en.isIntersecting && animar() && !manual && autoCor === null) autoCor = setInterval(trocarCor, 1400);
       else if (!en.isIntersecting && autoCor) { clearInterval(autoCor); autoCor = null; }
     }, { threshold: 0.4 }).observe(coresSec);
   }
@@ -274,7 +275,6 @@
   /* =================================================================
    * GRAFITE — animações e detalhes
    * =============================================================== */
-  const animar = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const temMouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const CORES_SPRAY = ["#e25525", "#e53087", "#fbb040", "#c4ce3f", "#1a8ac4", "#ff8c00", "#d9187a"];
 
@@ -367,7 +367,7 @@
     const b = BONES.find((x) => x.id === s.dataset.id);
     const escuro = ["preto", "cinza", "bordo"].includes(b.id);
     palcoBone.style.setProperty("--cap-sombra", escuro ? "var(--marca)" : b.hex);
-    if (!animar) return;
+    if (!animar()) return;
     palcoBone.classList.remove("is-pulando");
     void palcoBone.offsetWidth;
     palcoBone.classList.add("is-pulando");
@@ -417,14 +417,23 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([en]) => {
       if (en.isIntersecting) {
-        if (animar || assistindo) tocar();
+        if (animar() || assistindo) tocar();
       } else if (!video.paused) {
         video.pause();
       }
     }, { threshold: 0.35 }).observe(video);
   }
 
-  if (!animar) return; // daqui pra baixo, só movimento
+  // botão de animações: ao desligar, para o que está rodando por JS
+  document.addEventListener("bellz:movimento", (e) => {
+    if (e.detail.ligado) return;
+    clearInterval(autoCor); autoCor = null;
+    if (!assistindo) video.pause();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    palavroes.forEach((p) => p.style.setProperty("--px", "0px"));
+  });
+
+  // daqui pra baixo, só movimento: cada parte confere animar() na hora
 
   /* ---------- parede de spray no hero ---------- */
   const hero = $(".hero");
@@ -473,7 +482,7 @@
   };
   let anterior = null;
   hero.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse" || !animar()) return;
     const [x, y] = ponto(e);
     if (++passos % 45 === 0) corI = (corI + 1) % CORES_SPRAY.length;
     const cor = CORES_SPRAY[corI];
@@ -490,7 +499,7 @@
   hero.addEventListener("pointerleave", () => (anterior = null));
   // no toque, cada toque solta um jato
   hero.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "mouse" || e.target.closest("a, button")) return;
+    if (e.pointerType === "mouse" || !animar() || e.target.closest("a, button")) return;
     const [x, y] = ponto(e);
     corI = (corI + 1) % CORES_SPRAY.length;
     for (let i = 0; i < 6; i++) borrifar(x, y, CORES_SPRAY[corI], 40, 90);
@@ -502,6 +511,7 @@
 
   // tag automática ao abrir a página: um rabisco de spray atrás do título
   (function tagDeAbertura() {
+    if (!animar()) return;
     const tit = $(".hero__titulo").getBoundingClientRect();
     const c = canvas.getBoundingClientRect();
     const x0 = tit.left - c.left - 20, y0 = tit.top - c.top + tit.height * 0.55;
@@ -523,7 +533,7 @@
   if (temMouse) {
     grade.addEventListener("pointermove", (e) => {
       const card = e.target.closest(".card");
-      if (!card) return;
+      if (!card || !animar()) return;
       const r = card.getBoundingClientRect();
       const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
       card.style.setProperty("--ry", `${(px - 0.5) * 12}deg`);
@@ -545,6 +555,7 @@
   let agendado = false;
   function parallax() {
     agendado = false;
+    if (!animar()) return;
     const meio = window.innerHeight / 2;
     palavroes.forEach((p) => {
       const r = p.parentElement.getBoundingClientRect();
@@ -558,7 +569,7 @@
   /* ---------- respingos de tinta ao clicar nos botões ---------- */
   document.addEventListener("click", (e) => {
     const alvo = e.target.closest(".btn--primario, .menu__cta, .card__botao, .swatch, .cores__logo");
-    if (!alvo) return;
+    if (!alvo || !animar()) return;
     const x = e.clientX || alvo.getBoundingClientRect().left + alvo.offsetWidth / 2;
     const y = e.clientY || alvo.getBoundingClientRect().top + alvo.offsetHeight / 2;
     for (let i = 0; i < 14; i++) {

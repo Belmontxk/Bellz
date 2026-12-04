@@ -579,6 +579,5 @@ input, select, textarea { font: inherit; color: inherit; }
 .toast.is-saindo { opacity: 0; transform: translateY(10px); transition: .3s; }
 @keyframes subir-toast { from { opacity: 0; transform: translateY(16px) scale(.95); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .gaveta[open], .toast, .confirmacao__selo, .galeria__principal > * { animation: none; }
-}
+.sem-movimento :is(.gaveta[open], .toast, .confirmacao__selo, .galeria__principal > *) { animation: none; }
+.rodape__movimento { grid-column: 1 / -1; justify-self: start; }

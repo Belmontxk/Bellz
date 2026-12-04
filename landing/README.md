@@ -75,7 +75,7 @@ Procure `data-placeholder` no `index.html` e troque o `href="#"` pelo link real 
 
 ## Animações (camada "grafite")
 
-Todas ficam no fim do `css/landing.css` (seção **GRAFITE**) e no fim do `js/landing.js`. Quem ativou **"reduzir movimento"** no sistema vê tudo parado, e o conteúdo nunca depende da animação para aparecer.
+Todas ficam no fim do `css/landing.css` (seção **GRAFITE**) e no fim do `js/landing.js`. As animações começam **ligadas para todo mundo**, mesmo com "reduzir movimento" ligado no aparelho. Quem quiser desliga pelo **botão de pausa no topo** (a escolha fica salva no navegador; ver `compartilhado/js/movimento.js`). Desligadas, tudo fica parado e o conteúdo nunca depende da animação para aparecer.
 
 | Efeito | Como usar no HTML | Onde está o código |
 |---|---|---|

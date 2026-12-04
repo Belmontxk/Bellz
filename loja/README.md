@@ -74,7 +74,7 @@ O topo da vitrine tem 4 destaques lado a lado que deslizam para a esquerda a cad
 - **Data do Drop 02:** `DROP02_EM` em `js/produtos.js` (**PROVISÓRIO**).
 - **Adicionar ou tirar um destaque:** copie ou apague um `<div class="slide">` e ajuste o "1 de 4" do `aria-label` de cada um. Bolinhas e contador se ajustam sozinhos.
 - O botão "Quero saber" leva ao cadastro de e-mail do rodapé.
-- Dá para arrastar com o mouse ou o dedo. Ele para ao passar o mouse, com o foco do teclado dentro e no botão de pausa. Quem ativou "reduzir movimento" no aparelho vê o banner parado (dá play pelo botão, e aí a troca é sem deslize).
+- Dá para arrastar com o mouse ou o dedo. Ele para ao passar o mouse, com o foco do teclado dentro e no botão de pausa. Se as animações do site estiverem desligadas (botão "Pausar animações" no rodapé), o banner fica parado; dá play pelo botão dele, e aí a troca é sem deslize.
 
 ### Topo e rodapé
 Não estão escritos em cada HTML. Toda página tem `<div id="topo-loja"></div>` e `<div id="rodape-loja"></div>`, e o `loja.js` preenche os dois. **Para mudar o menu ou o rodapé, edite `montarTopo` e `montarRodape` em `js/loja.js`.** Muda em todas as páginas de uma vez.

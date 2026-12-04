@@ -9,6 +9,7 @@ compartilhado/
 ├── css/base.css      Identidade e componentes comuns
 ├── js/catalogo.js    Estampas, cores de camiseta e bonés
 ├── js/tee.js         Desenho da camiseta em SVG
+├── js/movimento.js   Botão que liga e desliga as animações (vai no <head>)
 └── img/
     ├── estampas/     Artes das camisetas (PNG transparente convertido para WebP)
     ├── bones/        Foto do boné em cada uma das 15 cores
@@ -146,3 +147,11 @@ A posição da estampa na camiseta está em `.tee__arte` no `base.css`.
 | `marca/` | PNG/JPG | — | Logo, favicon, ícone e imagem para redes sociais (`og-image.jpg`) |
 
 **Use sempre WebP** para fotos e estampas. Os PNGs originais do Drive têm de 2 a 7 MB cada e deixariam o site lento. Todas as pessoas que aparecem nas fotos autorizaram o uso.
+
+## `js/movimento.js`: ligar e desligar as animações
+
+As animações do site começam **ligadas para todo mundo**. Qualquer botão com o atributo `data-movimento` alterna entre ligado e desligado, e a escolha fica salva no navegador. Hoje tem um no topo da landing e outro no rodapé da loja.
+
+- Desligado = classe `sem-movimento` no `<html>`. No CSS, escreva `.sem-movimento .minha-coisa { animation: none; }` para parar algo novo (o `base.css` já encurta todas as animações e transições).
+- No JS, pergunte `BellzMovimento.ligado()` antes de começar um movimento, e escute `document.addEventListener("bellz:movimento", e => e.detail.ligado)` para parar o que está rodando.
+- Carregue o arquivo no `<head>`, antes do `base.css`, em toda página nova.

@@ -253,8 +253,20 @@ p { margin: 0; }
 /* ---------- animação comum ---------- */
 @keyframes estourar { from { transform: scale(0) rotate(-30deg); } }
 
-/* ---------- movimento reduzido ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+/* ---------- animações desligadas pelo botão (compartilhado/js/movimento.js) ---------- */
+html.sem-movimento { scroll-behavior: auto; }
+.sem-movimento *, .sem-movimento *::before, .sem-movimento *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+
+/* botão que liga e desliga as animações */
+.btn-movimento {
+  width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+.btn-movimento:hover { border-color: var(--text); }
+.btn-movimento svg { width: 16px; height: 16px; }
+.btn-movimento .ico-ligar, .btn-movimento.is-desligado .ico-pausar { display: none; }
+.btn-movimento.is-desligado .ico-ligar { display: block; }
+.btn-movimento--texto {
+  width: auto; height: auto; min-height: 44px; padding: 0 16px; border-radius: 999px;
+  display: inline-flex; gap: 8px; font: 600 .85rem var(--font-texto);
 }

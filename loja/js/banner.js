@@ -5,8 +5,9 @@
  * volta ao começo sem animação: assim o loop sempre anda para o mesmo lado.
  *
  * Acessibilidade: para ao passar o mouse, com foco de teclado dentro, ao arrastar
- * e com a aba escondida; tem botão de pausa; quem pediu "reduzir movimento" no
- * aparelho começa com o banner parado e, ao dar play, a troca é sem deslize.
+ * e com a aba escondida; tem botão de pausa. Se as animações do site estiverem
+ * desligadas (botão do rodapé, compartilhado/js/movimento.js), o banner fica parado
+ * e, ao dar play, troca sem deslizar.
  * Para mudar textos e imagens, edite os slides em loja/index.html.
  */
 (() => {
@@ -21,6 +22,7 @@
   const janela = $("#banner-janela");
   const trilho = $("#banner-trilho");
   const pad = (v) => String(v).padStart(2, "0");
+  const movimento = () => (window.BellzMovimento ? window.BellzMovimento.ligado() : true);
 
   /* ---------- visuais montados por JS ---------- */
   [["makima", "grafite"], ["goku", "preto"], ["luffy-g5", "roxo"]].forEach(([id, cor], k) => {
@@ -56,8 +58,8 @@
     e.preventDefault();
     const campo = $("#news-email");
     if (!campo) return;
-    campo.scrollIntoView({ behavior: reduzir.matches ? "auto" : "smooth", block: "center" });
-    setTimeout(() => campo.focus({ preventScroll: true }), reduzir.matches ? 0 : 450);
+    campo.scrollIntoView({ behavior: movimento() ? "smooth" : "auto", block: "center" });
+    setTimeout(() => campo.focus({ preventScroll: true }), movimento() ? 450 : 0);
   });
 
   /* ---------- faixa e cópia do primeiro destaque ---------- */
@@ -71,9 +73,8 @@
   trilho.appendChild(copia);
   const todos = [...slides, copia];
 
-  const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)");
   let i = 0;
-  let pausadoPeloUsuario = reduzir.matches;
+  let pausadoPeloUsuario = !movimento();
   const pausas = new Set(); // mouse, foco, arraste, aba
   let timer = 0;
   let volta = 0;
@@ -91,7 +92,7 @@
   controles.hidden = false;
 
   function posicionar(animar) {
-    trilho.classList.toggle("com-anim", animar && !reduzir.matches);
+    trilho.classList.toggle("com-anim", animar && movimento());
     trilho.style.transform = `translateX(${-i * 100}%)`;
   }
   function atualizar() {
@@ -126,7 +127,7 @@
     atualizar();
     if (peloUsuario) trilho.setAttribute("aria-live", "polite");
     if (i === n) {
-      if (reduzir.matches) voltarAoInicio();
+      if (!movimento()) voltarAoInicio();
       else volta = setTimeout(voltarAoInicio, 900); // reserva, caso o transitionend não chegue
     }
     agendar();
@@ -163,7 +164,15 @@
   secao.addEventListener("focusin", (e) => pausar("foco", e.target.matches(":focus-visible")));
   secao.addEventListener("focusout", (e) => { if (!secao.contains(e.relatedTarget)) pausar("foco", false); });
   document.addEventListener("visibilitychange", () => pausar("aba", document.hidden));
-  reduzir.addEventListener?.("change", () => posicionar(false));
+  // desligaram as animações do site: o banner para
+  document.addEventListener("bellz:movimento", (e) => {
+    if (e.detail.ligado) return;
+    voltarAoInicio();
+    pausadoPeloUsuario = true;
+    mostrarPausa();
+    posicionar(false);
+    agendar();
+  });
 
   /* ---------- arrastar com o mouse ou o dedo ---------- */
   let x0 = 0, y0 = 0, dx = 0, apertado = false, arrastando = false, engolirClique = false;

@@ -226,6 +226,7 @@
               <button class="btn btn--primario btn--mini" type="submit">Quero</button>
             </div>
           </form>
+          <button class="btn-movimento btn-movimento--texto rodape__movimento" type="button" data-movimento><svg class="ico-pausar" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ico-ligar" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-movimento-texto>Pausar animações</span></button>
           <p class="rodape__copy">© <span data-ano>2026</span> Bellz · Loja de demonstração: nenhum pagamento é processado.</p>
         </div>
       </footer>
