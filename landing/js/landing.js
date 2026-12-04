@@ -151,7 +151,10 @@
   const boneNome = $("#bone-nome");
   const boneSw = $("#bone-swatches");
 
-  BONES.forEach((b, i) => {
+  // o laranja abre a seção e vem primeiro na lista de cores
+  const BONE_INICIAL = "laranja";
+  const bonesNaOrdem = [...BONES].sort((a, b) => (b.id === BONE_INICIAL) - (a.id === BONE_INICIAL));
+  bonesNaOrdem.forEach((b, i) => {
     const s = document.createElement("button");
     s.type = "button";
     s.className = "swatch";
